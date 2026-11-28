@@ -14,7 +14,11 @@ def listas_animales():
     return consultas
 
 def ver_animal(id):
-    sql = "SELECT * FROM mascotas WHERE id = %s"
+    sql = """SELECT mascotas.*, formularios.estado FROM mascotas 
+            LEFT JOIN formularios 
+            ON mascotas.id = formularios.mascota_id
+            WHERE mascotas.id = %s
+    """
 
     consultas = selectDB(
         CONFIG_DB,
@@ -122,3 +126,63 @@ def filtros_mascotas(filtros):
     )
 
     return consultas
+
+def ver_animal_gral(id):
+    sql = "SELECT * FROM mascotas WHERE id = %s"
+    consultas = selectDB(
+        CONFIG_DB,
+        sql,
+        (id,),
+        dictionary=True,
+    )
+    return consultas
+
+def modificar_animal(id, datos):
+    resultado = False
+    mensaje = ""
+
+    if datos["castrado"] == "si":
+        castrado = 1
+    else:
+        castrado = 0
+
+    # Si no se subió una foto nueva, conservamos la anterior.
+    if not datos.get("foto"):
+        animal = ver_animal(id)
+
+        if not animal:
+            return False, "No se encontró el animal."
+
+        foto = animal[0]["ruta_img"]
+    else:
+        foto = datos["foto"]
+
+    sql = """
+        UPDATE mascotas
+        SET nombre = %s, edad = %s, peso = %s, personalidad = %s,
+            descripcion = %s, castrado = %s, tipo = %s, genero = %s,
+            ruta_img = %s
+        WHERE id = %s
+    """
+
+    valores = (
+        datos["nombre"],
+        datos["edad"],
+        datos["peso"],
+        datos["personalidad"],
+        datos["descripcion"],
+        castrado,
+        datos["tipo"],
+        datos["genero"],
+        foto,
+        id
+    )
+
+    consultas = updateDB(CONFIG_DB, sql, valores)
+
+    if consultas == 1:
+        resultado = True
+    else:
+        mensaje = "No se pudo actualizar el animal satisfactoriamente"
+
+    return resultado, mensaje

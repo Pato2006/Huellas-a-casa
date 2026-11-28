@@ -114,6 +114,12 @@ textarea {
     justify-content: center;
 }
 
+.foto_formulario {
+    width: 300px;
+    height: 300px;
+    align-items: center;
+}
+
 /* Validación: mismo criterio de colores que login.css y perfil.css */
 .formulario input.valido,
 .formulario textarea.valido {

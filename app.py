@@ -7,7 +7,7 @@ from utilidades._mysql_db import selectDB, insertDB, updateDB, deleteDB
 from utilidades.file_utils import uploadFile
 from utilidades.request_utils import getRequest
 
-from modulos.catalogo import (listas_animales, ver_animal, borrar_animal, cargar_animal_nuevo, filtros_mascotas)
+from modulos.catalogo import (listas_animales, ver_animal, borrar_animal, cargar_animal_nuevo, filtros_mascotas, modificar_animal)
 
 from modulos.ver_adopciones import (lista_adopciones, ver_formulario, cambiar_estado, lista_adopciones_usuario, ver_formulario_usuario)
 
@@ -239,9 +239,49 @@ def filtros_admin():
     return render_template('catalogo_admin.html', consultas=consultas)    
 
 
-@app.route('/catalogo_admin/detalle_modificar_admin')
-def detalle_modificar_admin():
-    return render_template('detalle_modificar_admin.html')
+@app.route('/catalogo_admin/<int:id>/detalle_modificar_admin/')
+def detalle_modificar_admin(id):
+    consultas = ver_animal(id)
+    respuesta = None
+    if consultas is None:
+        respuesta = "No se encontro al animal.", 500
+    else:
+        respuesta = render_template('detalle_modificar_admin.html', consultas=consultas[0], error="")
+    return respuesta
+
+
+@app.route('/catalogo_admin/<int:id>/detalle_modificar_admin/subir_modificacion', methods=['POST'])
+def subir_modificacion(id):
+    datos = getRequest()
+    error = ""
+
+    foto = request.files.get("foto")
+
+    if foto and foto.filename:
+        datos = uploadFile(
+            datos,
+            campo="foto",
+            carpeta=CARPETA_IMG,
+            extensiones_permitidas=EXTENSIONES_AVATAR,
+        )
+
+        if "error_foto" in datos:
+            error = datos["error_foto"]
+
+    if not error:
+        exito, error = modificar_animal(id, datos)
+
+        if exito:
+            return redirect(url_for("catalogo_admin"))
+
+    consultas = ver_animal(id)
+
+    return render_template(
+        "detalle_modificar_admin.html",
+        consultas=consultas[0],
+        datos=datos,
+        error=error
+    )
 
 @app.route('/catalogo_admin/borrar/<int:animal_id>', methods=['POST'])
 def eliminar_animal(animal_id):

@@ -190,11 +190,9 @@ function validarCastrado() {
 function validarFoto() {
     esValido = false
     if (foto.files.length > 0) {
-        alert("Foto valida.");
         esValido = true;
     }
     else {
-        alert("Foto invalida")
     }
 
     return esValido;
@@ -213,7 +211,7 @@ function validarFormulario(evento) {
     const descripcionValida = validarDescripcion();
     const tipoValido = validarTipo();
     const estadoValido = validarEstado();
-    //const fotoValido = validarFoto();
+    const fotoValido = validarFoto();
     const castradoValido = validarCastrado();
 
     if (
@@ -226,7 +224,6 @@ function validarFormulario(evento) {
         estadoValido &&
         castradoValido
     ) {
-        evento.preventDefault();
         mensajeFormulario.classList.remove("invalido");
         mensajeFormulario.classList.add("valido");
         mensajeFormulario.textContent = "Datos válidos. Animal modificado.";

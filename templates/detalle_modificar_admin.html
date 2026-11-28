@@ -7,87 +7,102 @@
 <main>
     <div class="informacion">
         <div class="contenedor">
-            <img src="{{ url_for('static', filename='img/perro_adopcion_2.jpg') }}" alt="foto del perro" class="foto_detalle">
-            <div class="columna boton_input">
-                <label for="foto" class="texto">
-                    <input type="file" id="foto" name="foto" hidden>
-                    Cambiar foto
-                </label><br>
-            </div>
 
 
-            <form action="" method="" class="formulario">
-                <!-- comienzan las preguntas-->
-
+            <form action="{{ url_for('subir_modificacion', id=consultas.id) }}" method="POST"
+                enctype="multipart/form-data" class="formulario">
                 <div class="columna">
                     <label for="nombre" class="texto">Nombre</label><br>
-                    <input type="text" name="nombre" id="nombre" required>
+                    <input type="text" name="nombre" id="nombre" value="{{ consultas.nombre }}" required>
                     <small id="error-nombre"></small>
                 </div>
 
                 <div class="columna">
                     <label for="edad" class="texto">Edad</label><br>
-                    <input type="text" name="edad" id="edad" required>
+                    <input type="text" name="edad" id="edad" value="{{ consultas.edad }}" required>
                     <small id="error-edad"></small>
                 </div>
 
                 <div class="columna">
                     <label for="peso" class="texto">Peso</label><br>
-                    <input type="text" name="peso" id="peso" required>
+                    <input type="text" name="peso" id="peso" value="{{ consultas.peso }}" required>
                     <small id="error-peso"></small>
                 </div>
 
                 <div class="columna">
                     <label for="personalidad" class="texto">Personalidad</label><br>
-                    <input type="text" name="personalidad" id="personalidad" required>
+                    <input type="text" name="personalidad" id="personalidad" value="{{ consultas.personalidad }}"
+                        required>
                     <small id="error-personalidad"></small>
                 </div>
 
                 <div class="columna">
                     <label for="descripcion" class="texto">Descripción</label><br>
-                    <textarea name="descripcion" id="descripcion" required></textarea>
+                    <textarea name="descripcion" id="descripcion" required>{{ consultas.descripcion }}</textarea>
                     <small id="error-descripcion"></small>
 
                 </div>
+                <div class="columna">
+                    <span class="texto">Género</span><br>
 
+                    <input type="radio" name="genero" value="macho" {% if consultas.genero=='Macho' %}checked{% endif %} required>
+                    <label class="texto">Macho</label>
+
+                    <input type="radio" name="genero" value="hembra" {% if consultas.genero=='Hembra' %}checked{% endif %}>
+                    <label class="texto">Hembra</label>
+                    <small id="error-genero"></small>
+                </div>
                 <div class="columna">
                     <span class="texto">Tipo</span><br>
 
-                    <input type="radio" id="tipo-perro" name="tipo" value="perro" required>
+                    <input type="radio" id="tipo-perro" name="tipo" value="perro" {% if consultas.tipo=='Perro'
+                        %}checked{% endif %} required>
+
                     <label for="tipo-perro" class="texto">Perro</label>
 
-                    <input type="radio" id="tipo-gato" name="tipo" value="gato">
+                    <input type="radio" id="tipo-gato" name="tipo" value="gato" {% if consultas.tipo=='Gato' %}checked{%
+                        endif %}>
                     <label for="tipo-gato" class="texto">Gato</label>
                     <small id="error-tipo"></small>
                 </div>
                 <div class="columna">
                     <span class="texto">Estado</span><br>
 
-                    <input type="radio" id="estado-adopcion" name="estado" value="adopcion" required>
+                    <input type="radio" id="estado-adopcion" name="estado" value="adopcion" {% if
+                        consultas.estado=='En adopción' %}checked{% endif %} >
                     <label for="estado-adopcion" class="texto">En adopción</label>
 
-                    <input type="radio" id="estado-proceso" name="estado" value="proceso">
+                    <input type="radio" id="estado-proceso" name="estado" value="proceso" {% if
+                        consultas.estado=='En proceso' %}checked{% endif %}>
                     <label for="estado-proceso" class="texto">En proceso</label>
 
-                    <input type="radio" id="estado-adoptado" name="estado" value="adoptado">
+                    <input type="radio" id="estado-adoptado" name="estado" value="adoptado" {% if
+                        consultas.estado=='Adoptado' %}checked{% endif %}>
                     <label for="estado-adoptado" class="texto">Adoptado</label>
                     <small id="error-estado"></small>
                 </div>
                 <div class="columna">
                     <span class="texto">¿Estan castrados?</span><br>
-                    <input type="radio" id="castrado-si" name="castrado" value="si">
+                    <input type="radio" id="castrado-si" name="castrado" value="si" {% if consultas.castrado==1
+                        %}checked{% endif %}>
                     <label for="castrado-si" class="texto">Si</label>
-                    <input type="radio" id="castrado-no" name="castrado" value="no">
+                    <input type="radio" id="castrado-no" name="castrado" value="no" {% if consultas.castrado==0
+                        %}checked{% endif %}>
                     <label for="castrado-no" class="texto">No</label>
                     <small id="error-castrado"></small>
                 </div>
                 <small id="mensaje-formulario"></small>
-                <!-- terminan las preguntas-->
-
-                <!-- botones de accion-->
+                <div class="columna">
+                    <label for="foto" class="texto">
+                        <input type="file" id="foto" name="foto" hidden>
+                        Cambiar foto
+                    </label><br>
+                        <p>Foto actual</p>
+                        <img src="{{ url_for('static', filename='img/' + consultas.ruta_img) }}" alt="Foto del animal" class="foto_formulario">
+                </div>
                 <div class="botonera">
                     <button type="submit" class="boton-form">Modificar</button>
-                    <button type="reset" class="boton-form">Limpiar formulario</button>
+                    <button type="reset" class="boton-form">Restablecer</button>
                 </div>
             </form>
         </div>
