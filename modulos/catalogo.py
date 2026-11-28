@@ -13,10 +13,32 @@ def listas_animales():
     )
     return consultas
 
+def ver_animal_individual(id, id_usuario):
+    if id_usuario == 0:
+        sql = """SELECT * FROM mascotas 
+                WHERE mascotas.id = %s
+        """
+        valores = (id,)
+    else:
+        sql = """SELECT mascotas.*, formularios.estado AS estado 
+                FROM mascotas 
+                LEFT JOIN formularios 
+                ON mascotas.id = formularios.mascota_id
+                AND formularios.usuario_id = %s
+                WHERE mascotas.id = %s
+        """
+        valores = (id_usuario, id)
+
+    consultas = selectDB(
+        CONFIG_DB,
+        sql,
+        valores,
+        dictionary=True,
+    )
+    return consultas
+
 def ver_animal(id):
-    sql = """SELECT mascotas.*, formularios.estado FROM mascotas 
-            LEFT JOIN formularios 
-            ON mascotas.id = formularios.mascota_id
+    sql = """SELECT * FROM mascotas 
             WHERE mascotas.id = %s
     """
 
@@ -134,16 +156,6 @@ def filtros_mascotas(filtros):
 
     return consultas
 
-def ver_animal_gral(id):
-    sql = "SELECT * FROM mascotas WHERE id = %s"
-    consultas = selectDB(
-        CONFIG_DB,
-        sql,
-        (id,),
-        dictionary=True,
-    )
-    return consultas
-
 def modificar_animal(id, datos):
     resultado = False
     mensaje = ""
@@ -171,7 +183,7 @@ def modificar_animal(id, datos):
             ruta_img = %s
         WHERE id = %s
     """
-
+    
     valores = (
         datos["nombre"],
         datos["edad"],

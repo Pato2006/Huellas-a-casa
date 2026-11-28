@@ -45,10 +45,12 @@
                 <div class="columna">
                     <span class="texto">Género</span><br>
 
-                    <input type="radio" name="genero" value="macho" {% if consultas.genero=='Macho' %}checked{% endif %} required>
+                    <input type="radio" name="genero" value="macho" {% if consultas.genero=='Macho' %}checked{% endif %}
+                        required>
                     <label class="texto">Macho</label>
 
-                    <input type="radio" name="genero" value="hembra" {% if consultas.genero=='Hembra' %}checked{% endif %}>
+                    <input type="radio" name="genero" value="hembra" {% if consultas.genero=='Hembra' %}checked{% endif
+                        %}>
                     <label class="texto">Hembra</label>
                     <small id="error-genero"></small>
                 </div>
@@ -66,22 +68,6 @@
                     <small id="error-tipo"></small>
                 </div>
                 <div class="columna">
-                    <span class="texto">Estado</span><br>
-
-                    <input type="radio" id="estado-adopcion" name="estado" value="adopcion" {% if
-                        consultas.estado=='En adopción' %}checked{% endif %} >
-                    <label for="estado-adopcion" class="texto">En adopción</label>
-
-                    <input type="radio" id="estado-proceso" name="estado" value="proceso" {% if
-                        consultas.estado=='En proceso' %}checked{% endif %}>
-                    <label for="estado-proceso" class="texto">En proceso</label>
-
-                    <input type="radio" id="estado-adoptado" name="estado" value="adoptado" {% if
-                        consultas.estado=='Adoptado' %}checked{% endif %}>
-                    <label for="estado-adoptado" class="texto">Adoptado</label>
-                    <small id="error-estado"></small>
-                </div>
-                <div class="columna">
                     <span class="texto">¿Estan castrados?</span><br>
                     <input type="radio" id="castrado-si" name="castrado" value="si" {% if consultas.castrado==1
                         %}checked{% endif %}>
@@ -97,8 +83,9 @@
                         <input type="file" id="foto" name="foto" hidden>
                         Cambiar foto
                     </label><br>
-                        <p>Foto actual</p>
-                        <img src="{{ url_for('static', filename='img/' + consultas.ruta_img) }}" alt="Foto del animal" class="foto_formulario">
+                    <p>Foto actual</p>
+                    <img src="{{ url_for('static', filename='img/' + consultas.ruta_img) }}" alt="Foto del animal"
+                        class="foto_formulario">
                 </div>
                 <div class="botonera">
                     <button type="submit" class="boton-form">Modificar</button>

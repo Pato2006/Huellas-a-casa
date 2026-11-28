@@ -7,7 +7,7 @@ from utilidades._mysql_db import selectDB, insertDB, updateDB, deleteDB
 from utilidades.file_utils import uploadFile
 from utilidades.request_utils import getRequest
 
-from modulos.catalogo import (listas_animales, ver_animal, borrar_animal, cargar_animal_nuevo, filtros_mascotas, modificar_animal)
+from modulos.catalogo import (listas_animales, ver_animal, ver_animal_individual, borrar_animal, cargar_animal_nuevo, filtros_mascotas, modificar_animal)
 
 from modulos.ver_adopciones import (lista_adopciones, ver_formulario, cambiar_estado, lista_adopciones_usuario, ver_formulario_usuario)
 
@@ -46,13 +46,14 @@ def filtros():
 
 @app.route('/catalogo/<int:id>/detalle/')
 def detalle(id):
-    consultas = ver_animal(id)
+    consultas = ver_animal_individual(id,session.get("usuario_id", 0))
     respuesta = None
     if consultas is None:
-        respuesta = "No se pudieron consultar las especialidades.", 500
+        respuesta = render_template('detalle.html', consultas=None, error="")
     else:
         respuesta = render_template('detalle.html', consultas=consultas[0], error="")
     return respuesta
+
 
 @app.route('/catalogo/detalle/formulario_adopcion')
 def formulario_adopcion():
