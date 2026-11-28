@@ -118,6 +118,13 @@ def filtros_mascotas(filtros):
         sql += " AND genero = %s"
         valores.append(filtros["genero"])
 
+    if filtros.get("castrado"):
+        sql += " AND castrado = %s"
+        if filtros["castrado"] == "si":
+            valores.append(1)
+        else:
+            valores.append(0)
+
     consultas = selectDB(
         CONFIG_DB,
         sql,
