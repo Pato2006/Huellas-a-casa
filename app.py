@@ -230,6 +230,15 @@ def catalogo_admin():
         respuesta = render_template('catalogo_admin.html', consultas=consultas, error="")
     return respuesta
 
+@app.route('/catalogo_admin/filtros', methods=['GET', 'POST'])
+def filtros_admin():
+    datos = getRequest()
+    consultas = filtros_mascotas(datos)
+    if consultas is None:
+        return "No se pudieron consultar los animales.", 500
+    return render_template('catalogo_admin.html', consultas=consultas)    
+
+
 @app.route('/catalogo_admin/detalle_modificar_admin')
 def detalle_modificar_admin():
     return render_template('detalle_modificar_admin.html')

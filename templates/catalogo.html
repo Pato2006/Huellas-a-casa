@@ -16,48 +16,42 @@
                     <div class="filtro_fila">
                         <p>Nombre:</p>
                         <div class="lista-catalogo">
-                            <input type="text" id="nombre_animal" name="nombre" placeholder="Buscar por nombre" data-filtro="nombre">
-                            <button class="catalogo-boton" id="buscar-nombre" type="submit">Buscar</button>
+                            <input type="text" id="nombre_animal" name="nombre" placeholder="Buscar por nombre">
                         </div>
                     </div>
-
                     <div class="filtro_fila">
                         <p>Tipo:</p>
                         <div class="lista-catalogo">
-                            <button type="submit" class="catalogo-boton" name="tipo" data-filtro="tipo" value="Gato">Gato</button>
-                            <button type="submit" class="catalogo-boton" name="tipo" data-filtro="tipo" value="Perro">Perro</button>
+                            <label><input type="checkbox" name="tipo" value="Gato">Gato</label>
+                            <label><input type="checkbox" name="tipo" value="Perro">Perro</label>
                         </div>
                     </div>
 
                     <div class="filtro_fila">
                         <p>Edad:</p>
                         <div class="lista-catalogo">
-                            <button type="submit" class="catalogo-boton" name="edad" data-filtro="edad" value="0">0 - 4
-                                años</button>
-                            <button type="submit" class="catalogo-boton" name="edad" data-filtro="edad" value="4">4 - 8
-                                años</button>
-                            <button type="submit" class="catalogo-boton" name="edad" data-filtro="edad" value="8">+8 años</button>
+                            <label><input type="checkbox" name="edad" value="0">0 - 4 años</label>
+                            <label><input type="checkbox" name="edad" value="4">4 - 8 años</label>
+                            <label><input type="checkbox" name="edad" value="8">+8 años</label>
                         </div>
                     </div>
 
                     <div class="filtro_fila">
                         <p>Tamaño:</p>
                         <div class="lista-catalogo">
-                            <button type="submit" class="catalogo-boton" name="peso" data-filtro="peso" value="5">Chico</button>
-                            <button type="submit" class="catalogo-boton" name="peso" data-filtro="peso" value="8">Mediano</button>
-                            <button type="submit" class="catalogo-boton" name="peso" data-filtro="peso" value="10">Grande</button>
+                            <label><input type="checkbox" name="peso" value="5">Chico</label>
+                            <label><input type="checkbox" name="peso" value="8">Mediano</label>
+                            <label><input type="checkbox" name="peso" value="10">Grande</label>
                         </div>
                     </div>
-
                     <div class="filtro_fila">
                         <p>Genero:</p>
                         <div class="lista-catalogo">
-                            <button type="submit" class="catalogo-boton" name="genero" data-filtro="genero"
-                                value="Macho">Macho</button>
-                            <button type="submit" class="catalogo-boton" name="genero" data-filtro="genero"
-                                value="Hembra">Hembra</button>
+                            <label><input type="checkbox" name="genero" value="Macho">Macho</label>
+                            <label><input type="checkbox" name="genero" value="Hembra">Hembra</label>
                         </div>
                     </div>
+                    <button type="submit" class="catalogo-boton">Aplicar filtros</button>
                 </div>
             </form>
         </div>

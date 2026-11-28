@@ -7,52 +7,53 @@
 <main>
     <div class="catalogo">
         <div class="lateral_iz" id="panel_filtros">
-            <button class="btn-filtros" id="abrir-filtros">Filtros</button>
-            <div class="filtros">
-                <button class="btn-cerrar-filtros" id="cerrar-filtros" aria-label="Cerrar filtros">✕</button>
-                <h3>Filtros</h3>
-                <div class="filtro_fila">
-                    <p>Nombre:</p>
-                    <div class="lista-catalogo">
-                        <input type="text" id="nombre_animal" placeholder="Buscar por nombre">
-                        <small id="error_nombre"></small>
-                        <button class="catalogo-boton" id="buscar-nombre">Buscar</button>
+            <button type="button" class="btn-filtros" id="abrir-filtros">Filtros</button>
+            <form action="{{ url_for('filtros_admin') }}" method="GET">
+                <div class="filtros">
+                    <button type="button" class="btn-cerrar-filtros" id="cerrar-filtros"
+                        aria-label="Cerrar filtros">✕</button>
+                    <h3>Filtros</h3>
+                    <div class="filtro_fila">
+                        <p>Nombre:</p>
+                        <div class="lista-catalogo">
+                            <input type="text" id="nombre_animal" name="nombre" placeholder="Buscar por nombre">
+                        </div>
                     </div>
-                </div>
+                    <div class="filtro_fila">
+                        <p>Tipo:</p>
+                        <div class="lista-catalogo">
+                            <label><input type="checkbox" name="tipo" value="Gato">Gato</label>
+                            <label><input type="checkbox" name="tipo" value="Perro">Perro</label>
+                        </div>
+                    </div>
 
-                <div class="filtro_fila">
-                    <p>Tipo</p>
-                    <div class="lista-catalogo">
-                        <button class="catalogo-boton" id="gato">Gato</button>
-                        <button class="catalogo-boton" id="perro">Perro</button>
+                    <div class="filtro_fila">
+                        <p>Edad:</p>
+                        <div class="lista-catalogo">
+                            <label><input type="checkbox" name="edad" value="0">0 - 4 años</label>
+                            <label><input type="checkbox" name="edad" value="4">4 - 8 años</label>
+                            <label><input type="checkbox" name="edad" value="8">+8 años</label>
+                        </div>
                     </div>
-                </div>
 
-                <div class="filtro_fila">
-                    <p>Edad</p>
-                    <div class="lista-catalogo">
-                        <button class="catalogo-boton" id="edad-0-4">0 - 4 años</button>
-                        <button class="catalogo-boton" id="edad-4-8">4 - 8 años</button>
-                        <button class="catalogo-boton" id="edad-8-mas">+8 años</button>
+                    <div class="filtro_fila">
+                        <p>Tamaño:</p>
+                        <div class="lista-catalogo">
+                            <label><input type="checkbox" name="peso" value="5">Chico</label>
+                            <label><input type="checkbox" name="peso" value="8">Mediano</label>
+                            <label><input type="checkbox" name="peso" value="10">Grande</label>
+                        </div>
                     </div>
-                </div>
-
-                <div class="filtro_fila">
-                    <p>Tamaño</p>
-                    <div class="lista-catalogo">
-                        <button class="catalogo-boton" id="chico">Chico</button>
-                        <button class="catalogo-boton" id="mediano">Mediano</button>
-                        <button class="catalogo-boton" id="grande">Grande</button>
+                    <div class="filtro_fila">
+                        <p>Genero:</p>
+                        <div class="lista-catalogo">
+                            <label><input type="checkbox" name="genero" value="Macho">Macho</label>
+                            <label><input type="checkbox" name="genero" value="Hembra">Hembra</label>
+                        </div>
                     </div>
+                    <button type="submit" class="catalogo-boton">Aplicar filtros</button>
                 </div>
-                <div class="filtro_fila">
-                    <p>Genero</p>
-                    <div class="lista-catalogo">
-                        <button class="catalogo-boton" id="macho">Macho</button>
-                        <button class="catalogo-boton" id="hembra">Hembra</button>
-                    </div>
-                </div>
-            </div>
+            </form>
         </div>
         {% if consultas %}
         <div class="lateral_dr">
