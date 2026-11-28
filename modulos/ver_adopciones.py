@@ -11,9 +11,10 @@ def lista_adopciones():
     return selectDB(CONFIG_DB, sql, dictionary=True)
 
 def ver_formulario(formulario_id):
-    sql = """SELECT formularios.*, mascotas.nombre AS mascota_nombre
+    sql = """SELECT formularios.*, mascotas.nombre AS mascota_nombre, usuarios.nombre AS usuario_nombre, usuarios.apellido AS usuario_apellido
              FROM formularios
              INNER JOIN mascotas ON formularios.mascota_id = mascotas.id
+             INNER JOIN usuarios ON formularios.usuario_id = usuarios.id
              WHERE formularios.id = %s"""
     return selectDB(CONFIG_DB, sql, (formulario_id,), dictionary=True)
 
