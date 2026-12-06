@@ -1,0 +1,25 @@
+{% extends "base_admin.html" %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/perfil.css') }}">
+{% endblock %}
+{% block title %}Huellas a casa{% endblock %}
+{% block content %}
+<main class="main-perfil">
+    <h1>Tu perfil</h1>
+
+
+    <div class="perfil-caja">
+        <div class="perfil-datos">
+            <p><strong>Nombre:</strong> {{ usuario["nombre"] }}</p>
+            <p><strong>Apellido:</strong> {{ usuario["apellido"] }}</p>
+            <p><strong>Correo electrónico:</strong> {{ usuario["correo"] }}</p>
+            <p><strong>Número de teléfono:</strong> {{ usuario["telefono"] }}</p>
+            <p><strong>Fecha de nacimiento:</strong> {{ usuario["fecha_nacimiento"] }}</p>
+            {% if aviso %}
+            <p><strong><u>{{ aviso }}</u></strong></p>
+            {% endif %}
+            <a href="{{ url_for('cerrar_sesion') }}" class="boton-cerrar-sesion"><strong>Cerrar sesión</strong></a>
+        </div>
+    </div>
+</main>
+{% endblock %}

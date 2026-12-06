@@ -4,30 +4,30 @@
 {% endblock %}
 {% block title %}Huellas a casa{% endblock %}
 {% block content %}
-    <main class="main-perfil">
-        <h1>Tu perfil</h1>
-        
+<main class="main-perfil">
+    <h1>Tu perfil</h1>
 
-        <div class="perfil-caja">
-            <div class="perfil-columna-izquierda">
-                <img src="{{ url_for('static', filename='img/perfil.svg') }}" alt="Foto de perfil" class="perfil-avatar">
-                <div class="botones-perfil">
-                    <a href="{{ url_for('perfil_mod') }}" class="boton-modificar">Modificar perfil</a>
-                    <a href="{{ url_for('perfil_form_adop') }}" class="boton-modificar">Ver estado de adopciones</a>
-                    <a href="{{ url_for('perfil_form_dona') }}" class="boton-modificar">Ver estado de donaciones </a>
-                </div>
-            </div>
 
-            <div class="perfil-datos">
-                <p><strong>Nombre:</strong>  {{ usuario["nombre"] }}</p>
-                <p><strong>Apellido:</strong> {{ usuario["apellido"] }}</p>
-                <p><strong>Correo electrónico:</strong> {{ usuario["correo"] }}</p>
-                <p><strong>Número de teléfono:</strong> {{ usuario["telefono"] }}</p>
-                <p><strong>Fecha de nacimiento:</strong> {{ usuario["fecha_nacimiento"] }}</p>
-                {% if aviso %}
-                    <p><strong><u>{{ aviso }}</u></strong></p>
-                {% endif %}
+    <div class="perfil-caja">
+        <div class="perfil-columna-izquierda">
+            <img src="{{ url_for('static', filename='img/perfil.svg') }}" alt="Foto de perfil" class="perfil-avatar">
+            <div class="botones-perfil">
+                <a href="{{ url_for('perfil_mod') }}" class="boton-modificar">Modificar perfil</a>
+                <a href="{{ url_for('perfil_form_adop') }}" class="boton-modificar">Ver estado de adopciones</a>
+                <a href="{{ url_for('perfil_form_dona') }}" class="boton-modificar">Ver estado de donaciones </a>
             </div>
         </div>
-    </main>
+        <div class="perfil-datos">
+            <p><strong>Nombre:</strong> {{ usuario["nombre"] }}</p>
+            <p><strong>Apellido:</strong> {{ usuario["apellido"] }}</p>
+            <p><strong>Correo electrónico:</strong> {{ usuario["correo"] }}</p>
+            <p><strong>Número de teléfono:</strong> {{ usuario["telefono"] }}</p>
+            <p><strong>Fecha de nacimiento:</strong> {{ usuario["fecha_nacimiento"] }}</p>
+            {% if aviso %}
+            <p><strong><u>{{ aviso }}</u></strong></p>
+            {% endif %}
+            <a href="{{ url_for('cerrar_sesion') }}" class="boton-cerrar-sesion"><strong>Cerrar sesión</strong></a>
+        </div>
+    </div>
+</main>
 {% endblock %}

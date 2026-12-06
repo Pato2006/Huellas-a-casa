@@ -88,13 +88,18 @@ def login():
                 respuesta = redirect(url_for("index"))
         else:
             error = "Email o contraseña incorrectos."
-    if "usuario_id" in session:
+    elif "usuario_id" in session:
         respuesta = render_template("perfil.html", usuario=session, aviso="Ya tenés una sesión iniciada.")
 
     if respuesta is None:
         respuesta = render_template("login.html", error=error)
 
     return respuesta
+
+@app.route('/cerrar_sesion')
+def cerrar_sesion():
+    session.clear()
+    return redirect(url_for("index"))
 
 @app.route('/registro', methods=['GET', 'POST'])
 def registrar():
@@ -130,7 +135,10 @@ def perfil():
     if "usuario_id" not in session:
         respuesta = redirect(url_for("login"))
     else:
-        respuesta = render_template("perfil.html", usuario=session)
+        if session["tipo"] == "Admin":
+            respuesta = render_template("perfil_admin.html", usuario=session)
+        else:
+            respuesta = render_template("perfil.html", usuario=session)
 
     return respuesta
 
