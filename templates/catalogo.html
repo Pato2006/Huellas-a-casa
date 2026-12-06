@@ -8,7 +8,7 @@
     <div class="catalogo">
         <div class="lateral_iz" id="panel_filtros">
             <button type="button" class="btn-filtros" id="abrir-filtros">Filtros</button>
-            <form action="{{ url_for('filtros') }}" method="GET">
+            <form action="{{ url_for('filtros') }}" method="POST" id="formulario">
                 <div class="filtros">
                     <button type="button" class="btn-cerrar-filtros" id="cerrar-filtros"
                         aria-label="Cerrar filtros">✕</button>
@@ -21,7 +21,7 @@
                     </div>
                     <div class="filtro_fila">
                         <p>Tipo:</p>
-                        <div class="lista-catalogo">
+                        <div class="lista-catalogo" id="grupo-tipo">
                             <label class="catalogo-boton"><input type="radio" name="tipo" value="Gato">Gato</label>
                             <label class="catalogo-boton"><input type="radio" name="tipo" value="Perro">Perro</label>
                         </div>
@@ -29,7 +29,7 @@
 
                     <div class="filtro_fila">
                         <p>Edad:</p>
-                        <div class="lista-catalogo">
+                        <div class="lista-catalogo" id="grupo-edad">
                             <label class="catalogo-boton"><input type="radio" name="edad" value="0">0 - 4 años</label>
                             <label class="catalogo-boton"><input type="radio" name="edad" value="4">4 - 8 años</label>
                             <label class="catalogo-boton"><input type="radio" name="edad" value="8">+8 años</label>
@@ -38,7 +38,7 @@
 
                     <div class="filtro_fila">
                         <p>Tamaño:</p>
-                        <div class="lista-catalogo">
+                        <div class="lista-catalogo" id="grupo-peso">
                             <label class="catalogo-boton"><input type="radio" name="peso" value="5">Chico</label>
                             <label class="catalogo-boton"><input type="radio" name="peso" value="8">Mediano</label>
                             <label class="catalogo-boton"><input type="radio" name="peso" value="10">Grande</label>
@@ -46,34 +46,29 @@
                     </div>
                     <div class="filtro_fila">
                         <p>Genero:</p>
-                        <div class="lista-catalogo">
+                        <div class="lista-catalogo" id="grupo-genero">
                             <label class="catalogo-boton"><input type="radio" name="genero" value="Macho">Macho</label>
-                            <label class="catalogo-boton"><input type="radio" name="genero" value="Hembra">Hembra</label>
+                            <label class="catalogo-boton"><input type="radio" name="genero"
+                                    value="Hembra">Hembra</label>
                         </div>
                     </div>
                     <div class="filtro_fila">
                         <p>Castrado:</p>
-                        <div class="lista-catalogo">
-                            <label class="catalogo-boton"><input type="radio" name="castrado" value="si" >Si</label>
+                        <div class="lista-catalogo" id="grupo-castrado">
+                            <label class="catalogo-boton"><input type="radio" name="castrado" value="si">Si</label>
                             <label class="catalogo-boton"><input type="radio" name="castrado" value="no">No</label>
                         </div>
                     </div>
-                    <button type="submit" class="catalogo-boton">Aplicar filtros</button>
+                    <div class="botones-catalogo">
+                        <button type="submit" class="catalogo-boton">Aplicar filtros</button>
+                        <button type="reset" class="catalogo-boton" id="limpiar">Limpiar</button>
+                    </div>
                 </div>
             </form>
         </div>
         {% if consultas %}
-        <div class="lateral_dr">
-            {% for consulta in consultas %}
-            <div class="animal">
-                <img src="{{ url_for('static', filename='img/' + consulta['ruta_img']) }}"
-                    alt="Foto de {{ consulta['nombre'] }}">
-
-                <h2>{{ consulta['nombre'] }}</h2>
-
-                <a href="{{ url_for('detalle', id=consulta.id) }}" class="boton_catalogo">Conoceme</a>
-            </div>
-            {% endfor %}
+        <div class="lateral_dr" id="lateral_catalogo">
+            {% include "_catalogo.html" %}
         </div>
         {% else %}
         <p>Todavía no hay animales cargados.</p>
