@@ -323,7 +323,16 @@
     .lateral_iz {
         width: 100%;
         padding: 10px 20px;
+        box-sizing: border-box;
     }
+    .conector_btn {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #f5eae2;
+    }
+
 
     .btn-filtros {
         display: inline-block;
@@ -340,8 +349,14 @@
         background-color: #654C32;
     }
 
+    .botones-catalogo {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
     .botones-catalogo .catalogo-boton {
-        width: 150px;
+        width: auto;
     }
 
     /* panel lateral flotante (eje Z) */
@@ -357,6 +372,7 @@
         /* escondido a la izquierda */
         transition: transform 1s ease;
         box-shadow: 4px 0 16px rgba(0, 0, 0, 0.25);
+        padding-top: 0;
     }
 
     .lateral_iz.abierto .filtros {

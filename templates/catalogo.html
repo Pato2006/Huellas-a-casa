@@ -7,7 +7,9 @@
 <main>
     <div class="catalogo">
         <div class="lateral_iz" id="panel_filtros">
-            <button type="button" class="btn-filtros" id="abrir-filtros">Filtros</button>
+            <div class="conector_btn">
+                <button type="button" class="btn-filtros" id="abrir-filtros">Filtros</button>
+            </div>
             <form action="{{ url_for('filtros') }}" method="POST" id="formulario">
                 <div class="filtros">
                     <button type="button" class="btn-cerrar-filtros" id="cerrar-filtros"
