@@ -9,7 +9,7 @@ from utilidades.request_utils import getRequest
 
 from modulos.catalogo import (listas_animales, ver_animal, ver_animal_individual, borrar_animal, cargar_animal_nuevo, filtros_mascotas, modificar_animal)
 
-from modulos.ver_adopciones import (lista_adopciones, ver_formulario, cambiar_estado, lista_adopciones_usuario, ver_formulario_usuario)
+from modulos.ver_adopciones import (lista_adopciones, ver_formulario, cambiar_estado, lista_adopciones_usuario, ver_formulario_usuario, enviar_formulario_adopcion)
 
 from modulos.usuarios import (buscar_usuario_por_email, crear_usuario, modificar_usuario)
 
@@ -58,9 +58,34 @@ def detalle(id):
     return respuesta
 
 
-@app.route('/catalogo/detalle/formulario_adopcion')
-def formulario_adopcion():
-    return render_template('formulario_adopcion.html')
+
+@app.route('/catalogo/<int:id>/detalle/formulario_adopcion', methods=['GET', 'POST'])
+def formulario_adopcion(id):
+    datos = {}
+    error = ""
+    respuesta = None
+
+    if "usuario_id" not in session:
+        respuesta = redirect(url_for("login"))
+
+    elif request.method == "POST":
+        datos = getRequest()
+
+        exito, error = enviar_formulario_adopcion(session["usuario_id"], id, datos)
+
+        if exito:
+            respuesta = redirect(url_for("detalle", id=id))
+
+    if respuesta is None:
+        respuesta = render_template(
+            "formulario_adopcion.html",
+            id=id,
+            datos=datos,
+            error=error
+        )
+
+    return respuesta
+
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
