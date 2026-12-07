@@ -11,15 +11,15 @@
     </div>
     <h1>Formulario de donacion</h1>
     <!-- comienzo del formulario-->
-    <form action="" method="" id="donar" class="formulario">
+    <form action="{{ url_for('formulario_donar') }}" method="post" enctype="multipart/form-data" id="donar" class="formulario">
         <div class="columna">
             <label for="mensaje" class="texto">¿Queres mandar un mensaje?</label><br>
-            <textarea type="text" id="mensaje" name="mensaje"> </textarea>
+            <textarea id="mensaje" name="mensaje">{{ datos.get('mensaje', '') }}</textarea>
             <small id="error-mensaje"></small>
         </div>
         <div class="columna">
             <label for="monto" class="texto">¿Cual es el monto a donar?</label><br>
-            <input type="number" id="monto" name="monto" min="0" step="0.01">
+            <input type="number" id="monto" name="monto" min="0" step="0.01" value="{{ datos.get('monto', '') }}">
             <small id="error-monto"></small>
         </div>
         <div class="columna boton_comprobante">
@@ -35,9 +35,8 @@
             <button type="reset" class="boton-form">Limpiar formulario</button>
         </div>
     </form>
-    <p id="mensaje-formulario" aria-live="polite"></p>
-    <p>Importante: Este formulario sera revisado para que luego se notifique la verificación de la donación.
-    </p>
+    <p id="mensaje-formulario"></p>
+    {% if error %}<p class="mensaje error">{{ error }}</p>{% endif %}
     <h2>Deposito o Transferencia bancaria</h2>
     <p>Alias: Refugio.Huellasacasa
         Cbu: 0170999940000025926071</p>

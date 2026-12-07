@@ -15,20 +15,17 @@
             </div>
             <div class="columna">
                 <span class="texto">Estado</span><br>
-                <p class="respuesta">{{ consultas.estado or 'Pendiente' }}</p>
+                <p class="respuesta">{{ consultas.estado or 'No recibido' }}</p>
             </div>
             {% if consultas.comprobante %}
             <div class="columna boton_comprobante">
-                <a href="{{ url_for('static', filename=consultas.comprobante) }}" download class="texto">
+                <a href="{{ url_for('static', filename='uploads/' ~ consultas.comprobante) }}" download class="texto">
                     Descargar comprobante
-                </a>
+                </a>    
             </div>
             {% endif %}
             <!-- botones de accion-->
         </form>
     </div>
 </main>
-{% endblock %}
-{% block scripts %}
-<script src="{{ url_for('static', filename='js/formulario_donar.js') }}"></script>
 {% endblock %}

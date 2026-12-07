@@ -18,7 +18,7 @@
 
                 <p class="respuesta" id="mensaje" name="mensaje">{{ consultas.mensaje }}</p>
             </div>
-
+            {% if consultas.comprobante %}
             <div class="columna boton_comprobante">
                 <a href="{{ url_for('static', filename='uploads/' ~ consultas.comprobante) }}" download class="texto">
                     Descargar comprobante
@@ -27,8 +27,4 @@
         </form>
     </div>
 </main>
-{% endblock %}
-
-{% block scripts %}
-<script src="{{ url_for('static', filename='js/formulario_donar.js') }}"></script>
 {% endblock %}

@@ -13,7 +13,7 @@ from modulos.ver_adopciones import (lista_adopciones, ver_formulario, cambiar_es
 
 from modulos.usuarios import (buscar_usuario_por_email, crear_usuario, modificar_usuario)
 
-from modulos.ver_donaciones import(lista_donaciones, ver_donacion, cambiar_estado_donaciones, lista_donaciones_usuario, ver_donacion_usuario)
+from modulos.ver_donaciones import(lista_donaciones, ver_donacion, cambiar_estado_donaciones, lista_donaciones_usuario, ver_donacion_usuario, crear_donacion)
 
 
 app = Flask(__name__)
@@ -21,6 +21,9 @@ app.config["SECRET_KEY"] = "clave-solo-para-desarrollo"
 
 CARPETA_IMG = os.path.join(app.root_path, "static", "img")
 EXTENSIONES_AVATAR = {"png", "jpg", "jpeg"}
+
+CARPETA_COMPROBANTES = os.path.join(app.root_path, "static", "uploads")
+EXTENSIONES_COMPROBANTE = {"pdf"}
 
 @app.route('/')
 def index():
@@ -120,9 +123,35 @@ def registrar():
 
     return respuesta
 
-@app.route('/formulario_donar')
+@app.route('/formulario_donar', methods=['GET', 'POST'])
 def formulario_donar():
-    return render_template('formulario_donar.html')
+    datos = {}
+    error = ""
+    respuesta = None
+
+    if "usuario_id" not in session:
+        respuesta = redirect(url_for("login"))
+    elif request.method == "POST":
+        datos = getRequest()
+        datos = uploadFile(
+            datos,
+            campo="comprobante",
+            carpeta=CARPETA_COMPROBANTES,
+            extensiones_permitidas=EXTENSIONES_COMPROBANTE,
+        )
+
+        if "error_comprobante" in datos:
+            error = datos["error_comprobante"]
+        else:
+            exito, error = crear_donacion(session["usuario_id"], datos)
+
+            if exito:
+                respuesta = redirect(url_for("perfil_form_dona"))
+
+    if respuesta is None:
+        respuesta = render_template("formulario_donar.html", datos=datos, error=error)
+
+    return respuesta
 
 @app.route('/contacto')
 def contacto():

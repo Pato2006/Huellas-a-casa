@@ -63,8 +63,6 @@ function validarFormulario(evento) {
     if (comprobanteValido && mensajeValido && montoValido) {
         mensajeFormulario.classList.add("valido");
         mensajeFormulario.textContent = "Datos válidos. Donación registrada.";
-
-        evento.preventDefault(); // DESPUES SE SACA, cuando haya servidor
     } else {
         mensajeFormulario.classList.remove("valido");
         mensajeFormulario.textContent = "Revisar los campos marcados antes de continuar.";
