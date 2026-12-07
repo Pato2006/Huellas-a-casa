@@ -1,14 +1,13 @@
 {% if consultas %}
-    {% for consulta in consultas %}
-    <div class="animal">
-        <img src="{{ url_for('static', filename='img/' + consulta['ruta_img']) }}"
-            alt="Foto de {{ consulta['nombre'] }}">
+{% for consulta in consultas %}
+<div class="animal">
+    <img src="{{ url_for('static', filename='img/' + consulta['ruta_img']) }}" alt="Foto de {{ consulta['nombre'] }}">
 
-        <h2>{{ consulta['nombre'] }}</h2>
+    <h2>{{ consulta['nombre'] }}</h2>
 
-        <a href="{{ url_for('detalle', id=consulta.id) }}" class="boton_catalogo">Conoceme</a>
-    </div>
-    {% endfor %}
+    <a href="{{ url_for('detalle', id=consulta.id) }}" class="boton_catalogo">Conoceme</a>
+</div>
+{% endfor %}
 {% else %}
-    <p>No hay animales para mostrar.</p>
+<p>No hay animales para mostrar.</p>
 {% endif %}
