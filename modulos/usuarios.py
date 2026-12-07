@@ -19,8 +19,8 @@ def crear_usuario(datos):
         mensaje = "Complete todos los campos obligatorios."
     else:
         sql = """
-            INSERT INTO usuarios (nombre, apellido, correo ,contrasena,telefono, dni, fecha_nacimiento)
-            VALUES (%s, %s, %s, %s, %s, %s, %s)
+            INSERT INTO usuarios (nombre, apellido, correo ,contrasena,telefono, dni, fecha_nacimiento, tipo)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, 'Usuario')
         """
 
         valores = (
