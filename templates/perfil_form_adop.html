@@ -12,7 +12,7 @@
             {% for adopcion in consultas %}
                 <article class="adopcion-caja">
                     <div class="separador">
-                        <img src="{{ url_for('static', filename=adopcion.ruta_img or 'img/perfil.svg') }}" alt="Foto de {{ adopcion.mascota_nombre }}"
+                        <img src="{{ url_for('static', filename='img/' + (adopcion.ruta_img or 'img/perfil.svg')) }}" alt="Foto de {{ adopcion.mascota_nombre }}"
                             class="adopcion-foto">
                         <p>{{ adopcion.mascota_nombre }}</p>
                     </div>
