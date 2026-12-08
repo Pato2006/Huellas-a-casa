@@ -11,7 +11,7 @@ from modulos.catalogo import (listas_animales, ver_animal, ver_animal_individual
 
 from modulos.ver_adopciones import (lista_adopciones, ver_formulario, cambiar_estado, lista_adopciones_usuario, ver_formulario_usuario, enviar_formulario_adopcion)
 
-from modulos.usuarios import (buscar_usuario_por_email, crear_usuario, modificar_usuario)
+from modulos.usuarios import (buscar_usuario_por_email, crear_usuario, modificar_usuario, borrar_usuario)
 
 from modulos.ver_donaciones import(lista_donaciones, ver_donacion, cambiar_estado_donaciones, lista_donaciones_usuario, ver_donacion_usuario, crear_donacion)
 
@@ -237,6 +237,21 @@ def perfil_mod():
 
         if respuesta is None:
             respuesta = render_template("perfil_mod.html", datos=datos, error=error, usuario=session)
+
+    return respuesta
+
+@app.route('/perfil/borrar', methods=['POST'])
+def eliminar_cuenta():
+    if "usuario_id" not in session:
+        respuesta = redirect(url_for("login"))
+    else:
+        error = borrar_usuario(session["usuario_id"])
+
+        if error:
+            respuesta = render_template("perfil.html", usuario=session, aviso=error)
+        else:
+            session.clear()
+            respuesta = redirect(url_for("index"))
 
     return respuesta
 

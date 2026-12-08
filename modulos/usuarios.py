@@ -1,5 +1,5 @@
 from config import CONFIG_DB
-from utilidades._mysql_db import insertDB, selectDB, updateDB
+from utilidades._mysql_db import insertDB, selectDB, updateDB, deleteDB
 
 
 def crear_usuario(datos):
@@ -80,3 +80,14 @@ def modificar_usuario(usuario_id, datos):
             mensaje = "No se pudo modificar el perfil."
 
     return mensaje
+
+def borrar_usuario(usuario_id):
+    sql = "DELETE FROM usuarios WHERE id = %s"
+    filas_eliminadas = deleteDB(CONFIG_DB, sql, (usuario_id,))
+
+    if filas_eliminadas is None:
+        retorno = "No se pudo eliminar el usuario."
+    else:
+        retorno = ""
+
+    return retorno

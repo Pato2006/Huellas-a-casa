@@ -27,6 +27,9 @@
             <p><strong><u>{{ aviso }}</u></strong></p>
             {% endif %}
             <a href="{{ url_for('cerrar_sesion') }}" class="boton-cerrar-sesion"><strong>Cerrar sesión</strong></a>
+            <form action="{{ url_for('eliminar_cuenta') }}" method="post" onsubmit="return confirm('¿Seguro que querés borrar tu cuenta? Esta acción no se puede deshacer.');">
+                <button type="submit" class="boton-guardar"><strong>Borrar cuenta</strong></button>
+            </form>
         </div>
     </div>
 </main>
