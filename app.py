@@ -109,6 +109,7 @@ def login():
             session["telefono"] = usuario["telefono"]
             session["fecha_nacimiento"] = str(usuario["fecha_nacimiento"])
             session["tipo"] = usuario["tipo"]
+            session["ruta_img"] = usuario["ruta_img"]
 
             if usuario["tipo"] == "Admin":    
                 respuesta = redirect(url_for("index_admin"))
@@ -211,18 +212,28 @@ def perfil_mod():
             "telefono": session["telefono"],
             "fecha_nacimiento": session["fecha_nacimiento"]
         }
-
         if request.method == "POST":
             datos = getRequest()
-            error = modificar_usuario(session["usuario_id"], datos)
+            archivo = request.files.get("ruta_img")
 
-            if error == "":
-                session["nombre"] = datos["nombre"]
-                session["apellido"] = datos["apellido"]
-                session["correo"] = datos["correo"]
-                session["telefono"] = datos["telefono"]
-                session["fecha_nacimiento"] = datos["fecha_nacimiento"]
-                respuesta = redirect(url_for("perfil"))
+            if archivo and archivo.filename:   # eligió una foto nueva
+                datos = uploadFile(
+                    datos,
+                    campo="ruta_img",
+                    carpeta=CARPETA_IMG,
+                    extensiones_permitidas=EXTENSIONES_AVATAR,
+                )
+                error = datos.get("error_foto", "")
+            else:                              # se queda con la que tenía
+                datos["ruta_img"] = session.get("ruta_img")
+
+            if not error:
+                error = modificar_usuario(session["usuario_id"], datos)
+
+                if error == "":
+                    for campo in ["nombre", "apellido", "correo", "telefono", "fecha_nacimiento", "ruta_img"]:
+                        session[campo] = datos[campo]
+                    respuesta = redirect(url_for("perfil"))
 
         if respuesta is None:
             respuesta = render_template("perfil_mod.html", datos=datos, error=error, usuario=session)

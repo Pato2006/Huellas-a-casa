@@ -45,7 +45,7 @@ def crear_usuario(datos):
 
 def buscar_usuario_por_email(correo):
     sql = """
-        SELECT id, nombre, apellido, correo, contrasena, telefono, fecha_nacimiento, tipo
+        SELECT id, nombre, apellido, correo, contrasena, telefono, fecha_nacimiento, tipo, ruta_img
         FROM usuarios
         WHERE correo = %s
     """
@@ -68,11 +68,11 @@ def modificar_usuario(usuario_id, datos):
     if mensaje == "":
         sql = """
             UPDATE usuarios
-            SET nombre = %s, apellido = %s, correo = %s, telefono = %s, fecha_nacimiento = %s
+            SET nombre = %s, apellido = %s, correo = %s, telefono = %s, fecha_nacimiento = %s, ruta_img = %s
             WHERE id = %s
         """
         valores = (datos["nombre"], datos["apellido"], datos["correo"],
-                   datos["telefono"], datos["fecha_nacimiento"], usuario_id)
+                   datos["telefono"], datos["fecha_nacimiento"], datos["ruta_img"], usuario_id)
 
         filas = updateDB(CONFIG_DB, sql, valores)
 

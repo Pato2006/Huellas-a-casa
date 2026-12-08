@@ -9,12 +9,12 @@
         {% if error %}
             <p>{{ error }}</p>
         {% endif %}
-    <form class="perfil-caja" action="{{ url_for('perfil_mod') }}" method="post" id="perfil-mod">
+    <form class="perfil-caja" action="{{ url_for('perfil_mod') }}" method="post" id="perfil-mod" enctype="multipart/form-data">
         <div class="perfil-columna-izquierda">
-            <img src="{{ url_for('static', filename='img/perfil.svg') }}" alt="Foto de perfil" class="perfil-avatar">
+            <img src="{{ url_for('static', filename='img/' ~ (usuario.get('ruta_img') or 'perfil.svg')) }}" alt="Foto de perfil" class="perfil-avatar">
             <label for="foto" class="boton-modificar">
                 Cambiar foto
-                <input type="file" id="foto" name="foto" accept="image/*" hidden>
+                <input type="file" id="foto" name="ruta_img" accept="image/*" hidden>
 
             </label>
             <small id="error-foto"></small>
