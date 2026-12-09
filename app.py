@@ -325,7 +325,7 @@ def filtros_admin():
     consultas = filtros_mascotas(datos)
     if consultas is None:
         return "No se pudieron consultar los animales.", 500
-    return render_template('_catalogo.html', consultas=consultas)    
+    return render_template('_catalogo_admin.html', consultas=consultas)    
 
 
 @app.route('/catalogo_admin/<int:id>/detalle_modificar_admin/')
