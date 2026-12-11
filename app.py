@@ -9,9 +9,9 @@ from utilidades.request_utils import getRequest
 
 from modulos.catalogo import (listas_animales, ver_animal, ver_animal_individual, borrar_animal, cargar_animal_nuevo, filtros_mascotas, modificar_animal)
 
-from modulos.ver_adopciones import (lista_adopciones, ver_formulario, cambiar_estado, lista_adopciones_usuario, ver_formulario_usuario)
+from modulos.ver_adopciones import (lista_adopciones, ver_formulario, cambiar_estado, lista_adopciones_usuario, ver_formulario_usuario, enviar_formulario_adopcion)
 
-from modulos.usuarios import (buscar_usuario_por_email, crear_usuario, modificar_usuario)
+from modulos.usuarios import (buscar_usuario_por_email, crear_usuario, modificar_usuario, borrar_usuario)
 
 from modulos.ver_donaciones import(lista_donaciones, ver_donacion, cambiar_estado_donaciones, lista_donaciones_usuario, ver_donacion_usuario, crear_donacion)
 
@@ -58,9 +58,34 @@ def detalle(id):
     return respuesta
 
 
-@app.route('/catalogo/detalle/formulario_adopcion')
-def formulario_adopcion():
-    return render_template('formulario_adopcion.html')
+
+@app.route('/catalogo/<int:id>/detalle/formulario_adopcion', methods=['GET', 'POST'])
+def formulario_adopcion(id):
+    datos = {}
+    error = ""
+    respuesta = None
+
+    if "usuario_id" not in session:
+        respuesta = redirect(url_for("login"))
+
+    elif request.method == "POST":
+        datos = getRequest()
+
+        exito, error = enviar_formulario_adopcion(session["usuario_id"], id, datos)
+
+        if exito:
+            respuesta = redirect(url_for("detalle", id=id))
+
+    if respuesta is None:
+        respuesta = render_template(
+            "formulario_adopcion.html",
+            id=id,
+            datos=datos,
+            error=error
+        )
+
+    return respuesta
+
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
@@ -84,6 +109,7 @@ def login():
             session["telefono"] = usuario["telefono"]
             session["fecha_nacimiento"] = str(usuario["fecha_nacimiento"])
             session["tipo"] = usuario["tipo"]
+            session["ruta_img"] = usuario["ruta_img"]
 
             if usuario["tipo"] == "Admin":    
                 respuesta = redirect(url_for("index_admin"))
@@ -186,21 +212,46 @@ def perfil_mod():
             "telefono": session["telefono"],
             "fecha_nacimiento": session["fecha_nacimiento"]
         }
-
         if request.method == "POST":
             datos = getRequest()
-            error = modificar_usuario(session["usuario_id"], datos)
+            archivo = request.files.get("ruta_img")
 
-            if error == "":
-                session["nombre"] = datos["nombre"]
-                session["apellido"] = datos["apellido"]
-                session["correo"] = datos["correo"]
-                session["telefono"] = datos["telefono"]
-                session["fecha_nacimiento"] = datos["fecha_nacimiento"]
-                respuesta = redirect(url_for("perfil"))
+            if archivo and archivo.filename:   # eligió una foto nueva
+                datos = uploadFile(
+                    datos,
+                    campo="ruta_img",
+                    carpeta=CARPETA_IMG,
+                    extensiones_permitidas=EXTENSIONES_AVATAR,
+                )
+                error = datos.get("error_foto", "")
+            else:                              # se queda con la que tenía
+                datos["ruta_img"] = session.get("ruta_img")
+
+            if not error:
+                error = modificar_usuario(session["usuario_id"], datos)
+
+                if error == "":
+                    for campo in ["nombre", "apellido", "correo", "telefono", "fecha_nacimiento", "ruta_img"]:
+                        session[campo] = datos[campo]
+                    respuesta = redirect(url_for("perfil"))
 
         if respuesta is None:
             respuesta = render_template("perfil_mod.html", datos=datos, error=error, usuario=session)
+
+    return respuesta
+
+@app.route('/perfil/borrar', methods=['POST'])
+def eliminar_cuenta():
+    if "usuario_id" not in session:
+        respuesta = redirect(url_for("login"))
+    else:
+        error = borrar_usuario(session["usuario_id"])
+
+        if error:
+            respuesta = render_template("perfil.html", usuario=session, aviso=error)
+        else:
+            session.clear()
+            respuesta = redirect(url_for("index"))
 
     return respuesta
 
@@ -274,7 +325,7 @@ def filtros_admin():
     consultas = filtros_mascotas(datos)
     if consultas is None:
         return "No se pudieron consultar los animales.", 500
-    return render_template('_catalogo.html', consultas=consultas)    
+    return render_template('_catalogo_admin.html', consultas=consultas)    
 
 
 @app.route('/catalogo_admin/<int:id>/detalle_modificar_admin/')

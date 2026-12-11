@@ -136,8 +136,6 @@ function validarFormulario(evento) {
     if (familiaValido && alergiasValido && mascotasValido && cuidadoValido && soloValido && hogarValido) {
         mensajeFormulario.classList.add("valido");
         mensajeFormulario.textContent = "Datos válidos. Formulario registrado.";
-
-        evento.preventDefault(); // DESPUES SE SACA, cuando haya servidor
     } else {
         mensajeFormulario.classList.remove("valido");
         mensajeFormulario.textContent = "Revisar los campos marcados antes de continuar.";

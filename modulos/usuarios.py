@@ -1,5 +1,5 @@
 from config import CONFIG_DB
-from utilidades._mysql_db import insertDB, selectDB, updateDB
+from utilidades._mysql_db import insertDB, selectDB, updateDB, deleteDB
 
 
 def crear_usuario(datos):
@@ -19,8 +19,8 @@ def crear_usuario(datos):
         mensaje = "Complete todos los campos obligatorios."
     else:
         sql = """
-            INSERT INTO usuarios (nombre, apellido, correo ,contrasena,telefono, dni, fecha_nacimiento)
-            VALUES (%s, %s, %s, %s, %s, %s, %s)
+            INSERT INTO usuarios (nombre, apellido, correo ,contrasena,telefono, dni, fecha_nacimiento, tipo)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, 'Usuario')
         """
 
         valores = (
@@ -45,7 +45,7 @@ def crear_usuario(datos):
 
 def buscar_usuario_por_email(correo):
     sql = """
-        SELECT id, nombre, apellido, correo, contrasena, telefono, fecha_nacimiento, tipo
+        SELECT id, nombre, apellido, correo, contrasena, telefono, fecha_nacimiento, tipo, ruta_img
         FROM usuarios
         WHERE correo = %s
     """
@@ -68,11 +68,11 @@ def modificar_usuario(usuario_id, datos):
     if mensaje == "":
         sql = """
             UPDATE usuarios
-            SET nombre = %s, apellido = %s, correo = %s, telefono = %s, fecha_nacimiento = %s
+            SET nombre = %s, apellido = %s, correo = %s, telefono = %s, fecha_nacimiento = %s, ruta_img = %s
             WHERE id = %s
         """
         valores = (datos["nombre"], datos["apellido"], datos["correo"],
-                   datos["telefono"], datos["fecha_nacimiento"], usuario_id)
+                   datos["telefono"], datos["fecha_nacimiento"], datos["ruta_img"], usuario_id)
 
         filas = updateDB(CONFIG_DB, sql, valores)
 
@@ -80,3 +80,14 @@ def modificar_usuario(usuario_id, datos):
             mensaje = "No se pudo modificar el perfil."
 
     return mensaje
+
+def borrar_usuario(usuario_id):
+    sql = "DELETE FROM usuarios WHERE id = %s"
+    filas_eliminadas = deleteDB(CONFIG_DB, sql, (usuario_id,))
+
+    if filas_eliminadas is None:
+        retorno = "No se pudo eliminar el usuario."
+    else:
+        retorno = ""
+
+    return retorno

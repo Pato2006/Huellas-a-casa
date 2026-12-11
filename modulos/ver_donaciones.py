@@ -3,7 +3,7 @@ from utilidades._mysql_db import deleteDB,updateDB,insertDB,selectDB
 
 def lista_donaciones():
     sql="""SELECT donaciones.id AS donacion_id, donaciones.monto AS monto, donaciones.estado AS estado, 
-        donaciones.ruta_comp AS comprobante, usuarios.nombre, usuarios.apellido, usuarios.ruta_img
+        donaciones.ruta_comp AS comprobante, usuarios.nombre, usuarios.apellido, usuarios.ruta_img as ruta_img
         FROM donaciones
         INNER JOIN usuarios ON donaciones.usuario_id=usuarios.id
         ORDER BY donaciones.id DESC"""

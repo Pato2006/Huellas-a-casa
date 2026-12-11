@@ -39,3 +39,41 @@ def ver_formulario_usuario(formulario_id, usuario_id):
              INNER JOIN usuarios ON formularios.usuario_id = usuarios.id
              WHERE formularios.id = %s AND formularios.usuario_id = %s"""
     return selectDB(CONFIG_DB, sql, (formulario_id, usuario_id), dictionary=True)
+
+
+def enviar_formulario_adopcion(usuario_id, mascota_id, datos):
+    sql = """INSERT INTO formularios (
+                usuario_id,
+                mascota_id,
+                grupo_familiar,
+                alergias,
+                otras_mascotas,
+                cuidador_ausencia,
+                tiempo_solo,
+                ubicacion,
+                estado,
+                fecha_enviado
+            )
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, 'En proceso', NOW())"""
+
+    valores = (
+        usuario_id,
+        mascota_id,
+        datos["familia"],
+        datos["info_familia"],
+        datos["info_mascotas"],
+        datos["cuidado_mascota"],
+        datos["tiempo_solo_mascota"],
+        datos["localidad_dueno"]
+    )
+
+    filas_insertadas = insertDB(CONFIG_DB, sql, valores)
+
+    if filas_insertadas is None:
+        resultado = False
+        mensaje = "No se pudo registrar el formulario de adopción."
+    else:
+        resultado = True
+        mensaje = ""
+
+    return resultado, mensaje

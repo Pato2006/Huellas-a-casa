@@ -23,13 +23,13 @@
                 <p>{{ consultas.nombre }} no esta castrado y es {{ consultas.genero }}</p>
                 {% endif %}
                 {% if consultas.estado == "Rechazado" %}
-                <a href="{{ url_for('formulario_adopcion') }}" class="boton_adoptar">Enviar nuevamente</a>
+                <a href="{{ url_for('formulario_adopcion', id=consultas.id) }}" class="boton_adoptar">Enviar nuevamente</a>
                 {% elif consultas.estado == "En proceso" %}
-                <a href="{{ url_for('formulario_adopcion') }}" class="boton_adoptar disabled">Ya enviaste un formulario</a>
+                <a href="{{ url_for('formulario_adopcion', id=consultas.id) }}" class="boton_adoptar disabled">Ya enviaste un formulario</a>
                 {% elif consultas.estado == "Aprobado" %}
-                <a href="{{ url_for('formulario_adopcion') }}" class="boton_adoptar disabled">Ya adoptaste a {{ consultas.nombre }}</a>
+                <a href="{{ url_for('formulario_adopcion', id=consultas.id) }}" class="boton_adoptar disabled">Ya adoptaste a {{ consultas.nombre }}</a>
                 {% else %}
-                <a href="{{ url_for('formulario_adopcion') }}" class="boton_adoptar">Adoptar</a>
+                <a href="{{ url_for('formulario_adopcion',id=consultas.id) }}" class="boton_adoptar">Adoptar</a>
                 {% endif %}
 
             </div>

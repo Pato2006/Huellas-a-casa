@@ -10,7 +10,7 @@
 
     <div class="perfil-caja">
         <div class="perfil-columna-izquierda">
-            <img src="{{ url_for('static', filename='img/perfil.svg') }}" alt="Foto de perfil" class="perfil-avatar">
+            <img src="{{ url_for('static', filename='img/' ~ (usuario.get('ruta_img') or 'perfil.svg')) }}" alt="Foto de perfil" class="perfil-avatar">
             <div class="botones-perfil">
                 <a href="{{ url_for('perfil_mod') }}" class="boton-modificar">Modificar perfil</a>
                 <a href="{{ url_for('perfil_form_adop') }}" class="boton-modificar">Ver estado de adopciones</a>
@@ -27,6 +27,9 @@
             <p><strong><u>{{ aviso }}</u></strong></p>
             {% endif %}
             <a href="{{ url_for('cerrar_sesion') }}" class="boton-cerrar-sesion"><strong>Cerrar sesión</strong></a>
+            <form action="{{ url_for('eliminar_cuenta') }}" method="post" onsubmit="return confirm('¿Seguro que querés borrar tu cuenta? Esta acción no se puede deshacer.');">
+                <button type="submit" class="boton-guardar"><strong>Borrar cuenta</strong></button>
+            </form>
         </div>
     </div>
 </main>

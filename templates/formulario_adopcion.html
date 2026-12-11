@@ -8,7 +8,7 @@
 <main>
     <div class="contenedor">
         <!-- comienzo del formulario-->
-        <form action="" method="" id="adoptar" class="formulario">
+        <form action="{{ url_for('formulario_adopcion', id=id) }}" method="POST" id="adoptar" class="formulario">
             <h1>Formulario de adopcion</h1>
             <!-- comienzan las preguntas-->
             <div class="columna">
@@ -39,18 +39,16 @@
                 <input type="text" id="tiempo_solo" name="tiempo_solo_mascota">
                 <small id="error-solo"></small>
             </div>
-                <div class="columna">
-                    <span class="texto">¿Donde vivis?</span><br>
-                        <input type="radio" id="hogar-casa" name="localidad_dueno" value="casa">
-                        <label for="hogar-casa" class="texto">Casa</label>
-                        <input type="radio" id="hogar-departamento" name="localidad_dueno" value="departamento">
-                        <label for="hogar-departamento" class="texto">Departamento</label>
-                        <input type="radio" id="hogar-ph" name="localidad_dueno" value="ph">
-                        <label for="hogar-ph" class="texto">PH</label>
-                        <small id="error-hogar"></small>
-                </div>
-            <!-- terminan las preguntas-->
-            <!-- botones de accion-->
+            <div class="columna">
+                <span class="texto">¿Donde vivis?</span><br>
+                <input type="radio" id="hogar-casa" name="localidad_dueno" value="Casa">
+                <label for="hogar-casa" class="texto">Casa</label>
+                <input type="radio" id="hogar-departamento" name="localidad_dueno" value="Departamento">
+                <label for="hogar-departamento" class="texto">Departamento</label>
+                <input type="radio" id="hogar-ph" name="localidad_dueno" value="PH">
+                <label for="hogar-ph" class="texto">PH</label>
+                <small id="error-hogar"></small>
+            </div>
             <div class="botonera">
                 <button type="submit" class="boton-form">Enviar propuesta</button>
                 <button type="reset" class="boton-form">Limpiar formulario</button>
@@ -59,7 +57,7 @@
         <p id="mensaje-formulario" aria-live="polite"></p>
         <p>Importante: Este formulario sera revisado y puede ser aprobado o desaprobado, completarlo no garantiza la
             adopcion</p>
-        <!-- aclaracion-->
+        {% if error %}<p class="mensaje-error">{{ error }}</p>{% endif %}
     </div>
 </main>
 {% endblock %}
