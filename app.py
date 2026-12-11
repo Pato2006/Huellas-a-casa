@@ -374,12 +374,13 @@ def subir_modificacion(id):
 
 @app.route('/catalogo_admin/borrar/<int:animal_id>', methods=['POST'])
 def eliminar_animal(animal_id):
-    consultas = borrar_animal(animal_id)
-    retorno = ""
-    if consultas is None:
-        retorno = "No se pudo eliminar el animal.", 500
-    else:
+    exito, error = borrar_animal(animal_id)
+
+    if exito:
         retorno = redirect(url_for('catalogo_admin'))
+    else:
+        animales = listas_animales()
+        retorno = render_template('catalogo_admin.html',consultas=animales,error=error,animal_error=animal_id)
     return retorno
 
 @app.route('/cargar_animales')

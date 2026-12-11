@@ -11,6 +11,10 @@
             Borrar
         </button>
     </form>
+    {% if error and animal_error == consulta['id'] %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+
 </div>
 {% endfor %}
 {% else %}

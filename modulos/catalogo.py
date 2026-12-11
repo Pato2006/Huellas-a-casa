@@ -59,11 +59,14 @@ def borrar_animal(id):
         sql,
         valores    
     )
+    retorno = False
+    error = ""
+    
     if consultas == 1:
         retorno = True
     else:
-        retorno = "No se pudo eliminar el animal solicitado."
-    return retorno
+        error = "No se pudo eliminar el animal solicitado."
+    return retorno,error
 
 def cargar_animal_nuevo(datos):
     resultado = False
