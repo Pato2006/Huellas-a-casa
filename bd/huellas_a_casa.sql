@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 11-12-2026 a las 18:20:31
+-- Tiempo de generación: 11-12-2026 a las 19:24:20
 -- Versión del servidor: 10.11.16-MariaDB
 -- Versión de PHP: 8.5.12
 
@@ -181,8 +181,7 @@ ALTER TABLE `usuarios`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `un__correo__usuarios` (`correo`),
   ADD UNIQUE KEY `un__telefono__usuarios` (`telefono`),
-  ADD UNIQUE KEY `un__dni__usuarios` (`dni`),
-  ADD UNIQUE KEY `ruta_img` (`ruta_img`);
+  ADD UNIQUE KEY `un__dni__usuarios` (`dni`);
 
 --
 -- AUTO_INCREMENT de las tablas volcadas
