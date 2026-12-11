@@ -26,6 +26,7 @@ def ver_animal_individual(id, id_usuario):
                 ON mascotas.id = formularios.mascota_id
                 AND formularios.usuario_id = %s
                 WHERE mascotas.id = %s
+                ORDER BY formularios.id DESC
         """
         valores = (id_usuario, id)
 

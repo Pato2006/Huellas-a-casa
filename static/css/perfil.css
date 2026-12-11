@@ -3,7 +3,7 @@
     padding: 100px;
 }
 
-h1 {
+h1, .error {
     color: #654C32;
     font-size: 24px;
     text-align: center;
