@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 15-11-2026 a las 15:08:23
+-- Tiempo de generación: 11-12-2026 a las 18:21:17
 -- Versión del servidor: 10.11.16-MariaDB
 -- Versión de PHP: 8.5.12
 
@@ -103,6 +103,7 @@ CREATE TABLE `usuarios` (
 --
 ALTER TABLE `donaciones`
   ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `ruta_comp` (`ruta_comp`),
   ADD KEY `fk__usuario_id__usuarios` (`usuario_id`);
 
 --
@@ -127,7 +128,8 @@ ALTER TABLE `usuarios`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `un__correo__usuarios` (`correo`),
   ADD UNIQUE KEY `un__telefono__usuarios` (`telefono`),
-  ADD UNIQUE KEY `un__dni__usuarios` (`dni`);
+  ADD UNIQUE KEY `un__dni__usuarios` (`dni`),
+  ADD UNIQUE KEY `ruta_img` (`ruta_img`);
 
 --
 -- AUTO_INCREMENT de las tablas volcadas
