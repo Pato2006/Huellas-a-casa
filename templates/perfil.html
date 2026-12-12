@@ -27,10 +27,13 @@
             <p><strong><u>{{ aviso }}</u></strong></p>
             {% endif %}
             <a href="{{ url_for('cerrar_sesion') }}" class="boton-cerrar-sesion"><strong>Cerrar sesión</strong></a>
-            <form action="{{ url_for('eliminar_cuenta') }}" method="post" onsubmit="return confirm('¿Seguro que querés borrar tu cuenta? Esta acción no se puede deshacer.');">
-                <button type="submit" class="boton-guardar"><strong>Borrar cuenta</strong></button>
+            <form action="{{ url_for('eliminar_cuenta') }}" method="post">
+                <button type="submit" class="boton-guardar" id="borrar_cuenta"><strong>Borrar cuenta</strong></button>
             </form>
         </div>
     </div>
 </main>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/perfil_mod.js') }}"></script>
 {% endblock %}

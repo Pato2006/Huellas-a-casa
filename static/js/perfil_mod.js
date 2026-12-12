@@ -14,6 +14,8 @@ const mensajeFormulario = document.querySelector("#mensaje-formulario");
 const foto = document.querySelector("#foto");
 const errorFoto = document.querySelector("#error-foto");
 
+const borrarCuenta = document.querySelector("#borrar_cuenta");
+
 // 1. Valida que el nombre tenga al menos tres caracteres.
 function validarNombre() {
     const nombreLimpio = nombre.value.trim();
@@ -134,6 +136,12 @@ function validarFoto() {
 	return esValido;
 }
 
+function borrarCuentaConfirmacion(evento) {
+    if (!confirm('¿Seguro que querés borrar tu cuenta? Esta acción no se puede deshacer.')) {
+        evento.preventDefault();
+    }
+}
+
 // 4. submit activa la validación; solo se cancela si hay errores o no hay servidor.
 function validarFormulario(evento) {
 	
@@ -161,7 +169,6 @@ function validarFormulario(evento) {
 // input vuelve a validar el campo mientras se escribe.
 function iniciarValidacion() {
 	
-
 	nombre.addEventListener("input", validarNombre);
 	apellido.addEventListener("input", validarApellido);
 	correo.addEventListener("input", validarCorreo);
@@ -170,5 +177,6 @@ function iniciarValidacion() {
 	document.querySelector("#perfil-mod").addEventListener("submit", validarFormulario);	
 	foto.addEventListener("change", validarFoto);
 
+	borrarCuenta.addEventListener("click", borrarCuentaConfirmacion);
 }
 iniciarValidacion();

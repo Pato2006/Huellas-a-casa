@@ -36,7 +36,7 @@ def crear_usuario(datos):
         filas_insertadas = insertDB(CONFIG_DB, sql, valores)
 
         if filas_insertadas is None:
-            mensaje = "No se pudo registrar el usuario. Verifique DNI y email."
+            mensaje = "No se pudo registrar el usuario. Verifique DNI o email."
         else:
             resultado = True
 
