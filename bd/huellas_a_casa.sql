@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 11-12-2026 a las 19:24:20
+-- Tiempo de generación: 12-12-2026 a las 20:30:43
 -- Versión del servidor: 10.11.16-MariaDB
 -- Versión de PHP: 8.5.12
 
@@ -41,13 +41,10 @@ CREATE TABLE `donaciones` (
 --
 
 INSERT INTO `donaciones` (`id`, `usuario_id`, `monto`, `estado`, `mensaje`, `ruta_comp`) VALUES
-(1, 1, 25000, 'Recibido', 'Espero que puedan seguir ayudando a muchos animales', 'comprobante1.jpg'),
-(2, 2, 75000, 'No recibido', '', 'comprobante2.jpg'),
-(3, 4, 150000, 'Recibido', 'Una pequeña ayuda para los gastos veterinarios', 'comprobante3.jpg'),
-(4, 4, 35000, 'Recibido', 'Gracias por cuidar a los animales que necesitan un hogar', 'comprobante4.jpg'),
-(5, 3, 5000, 'No recibido', 'Para colaborar con lo que haga falta', 'comprobante5.jpg'),
-(6, 5, 200000, 'Recibido', 'Espero que este aporte sirva para comprar alimento', 'comprobante6.pdf'),
-(7, 7, 45000, 'No recibido', '', 'comprobante7.png');
+(1, 6, 10000, 'No recibido', 'Sigan ayudando', 'ed4fe20a1edb44e2908235640315cd9c.pdf'),
+(2, 4, 12000, 'No recibido', '', '5094ae9cd51e41b1a5db81ad16247ba0.pdf'),
+(3, 7, 50000, 'No recibido', 'Para que sigan creciendo', 'c902d8db482a42ccbe7eff323b869637.pdf'),
+(4, 7, 5000, 'No recibido', '', '6cd9071975ed48658fd66ef44ff7cbcc.pdf');
 
 -- --------------------------------------------------------
 
@@ -74,13 +71,14 @@ CREATE TABLE `formularios` (
 --
 
 INSERT INTO `formularios` (`id`, `usuario_id`, `grupo_familiar`, `alergias`, `otras_mascotas`, `cuidador_ausencia`, `tiempo_solo`, `ubicacion`, `estado`, `mascota_id`, `fecha_enviado`) VALUES
-(1, 1, 'Vivo con mi esposa y dos hijos', 'Ninguna', 'Si, un perro de 5 años', 'Mi esposa trabaja desde casa', '2 horas por dia', 'Casa', 'En proceso', 6, '2026-11-04 20:57:03'),
-(2, 2, 'Vivo sola con mi pareja', 'Si, al polvo', 'No tengo otras mascotas', 'Mi pareja puede cuidarlo', '6 horas, cuando trabajo', 'Departamento', 'Aceptado', 7, '2026-11-04 20:57:03'),
-(3, 3, 'Vivo con mis padres y mi hermano', 'Ninguna', 'Si, dos gatos de 3 años', 'Mis padres pueden cuidarlo', '4 horas por la mañana', 'Casa', 'Rechazado', 8, '2026-11-04 20:57:03'),
-(4, 4, 'Vivo con mi hija de 10 años', 'Mi hija es alergica al polen', 'No', 'Mi madre vive a pocas cuadras y ', '5 horas cuando estoy trabajando', 'PH', 'En proceso', 6, '2026-11-04 20:57:03'),
-(5, 5, 'Vivo con mi hermano', 'Ninguna', 'Si, un gato de 2 años', 'Mi hermano puede quedarse con el', 'Nunca, siempre hay alguien en ca', 'Departamento', 'Aceptado', 7, '2026-11-04 20:57:03'),
-(6, 6, 'Vivo sola', 'Ninguna', 'Si, un conejo', 'Una amiga puede cuidarlo si es n', '8 horas durante la semana', 'PH', 'Rechazado', 8, '2026-11-04 20:57:03'),
-(7, 7, 'Vivo con mi esposa y mi hijo', 'Si, al pelo de gato', 'No tenemos mascotas actualmente', 'Mi esposa trabaja desde casa', '3 horas como maximo', 'Casa', 'En proceso', 6, '2026-11-04 20:57:03');
+(1, 2, 'Vivo con mi esposa y dos hijos', 'Ninguna', 'Si, un perro de 5 años', 'Mi esposa trabaja desde casa', '2 horas por dia', 'Casa', 'En proceso', 1, '2026-12-12 16:21:11'),
+(2, 2, 'Vivo sola con mi pareja', 'Ninguna', 'Si, un perro de 5 años', 'Mi esposa trabaja desde casa', '2 horas por dia', 'Casa', 'En proceso', 7, '2026-12-12 16:21:38'),
+(3, 3, 'Vivo sola con mi pareja', 'Si, al polvo', 'No tengo otras mascotas', 'Mi pareja puede cuidarlo', '6 horas, cuando trabajo', 'Departamento', 'En proceso', 1, '2026-12-12 16:22:04'),
+(4, 4, 'Vivo con mis padres y mi tio', 'Ninguna', 'Si, dos gatos de 3 años', 'Mis padres pueden cuidarlo', '4 horas por la mañana', 'Casa', 'En proceso', 4, '2026-12-12 16:22:45'),
+(5, 5, 'Vivo con mi hija de 10 años', 'Mi hija es alergica al polen', 'No', 'Mi madre vive a pocas cuadras', '5 horas cuando trabajo', 'PH', 'En proceso', 6, '2026-12-12 16:23:25'),
+(6, 5, 'Vivo con mi hija de 10 años', 'Mi hija es alergica al polen', 'No', 'Mi madre vive a pocas cuadras', '5 horas cuando trabajo', 'PH', 'En proceso', 5, '2026-12-12 16:24:24'),
+(7, 6, 'Vivo sola', 'Ninguna', 'Si, un conejo', 'Una amiga puede cuidarlo', '8 horas durante la semana', 'PH', 'En proceso', 3, '2026-12-12 16:24:59'),
+(8, 6, 'Vivo sola', 'Ninguna', 'Si, un conejo', 'Una amiga puede cuidarlo', '8 horas durante la semana', 'PH', 'En proceso', 10, '2026-12-12 16:25:19');
 
 -- --------------------------------------------------------
 
@@ -106,14 +104,16 @@ CREATE TABLE `mascotas` (
 --
 
 INSERT INTO `mascotas` (`id`, `nombre`, `edad`, `peso`, `personalidad`, `descripcion`, `castrado`, `tipo`, `genero`, `ruta_img`) VALUES
-(1, 'Rocky', 6, 22.5, 'Activo y protector', 'Negro con pecho blanco y patas m', 1, 'Perro', 'Macho', 'imagen_1.jpg'),
-(2, 'Mora', 2, 8.3, 'Tranquila y cariñosa', 'Marron claro con manchas blancas', 1, 'Perro', 'Hembra', 'imagen_2.jpg'),
-(3, 'Toby', 3, 14.7, 'Jugueton y sociable', 'Pelaje dorado con orejas oscuras', 0, 'Perro', 'Macho', 'imagen_3.jpg'),
-(4, 'Milo', 2, 4.5, 'Curioso y travieso', 'Gris atigrado con ojos verdes', 1, 'Gato', 'Macho', 'imagen_4.jpg'),
-(5, 'Cleo', 4, 3.8, 'Independiente y afectuosa', 'Blanca con manchas grises en el ', 1, 'Gato', 'Hembra', 'imagen_5.jpg'),
-(6, 'Duke', 7, 28.2, 'Leal y compañero', 'Marron oscuro con hocico negro', 1, 'Perro', 'Macho', 'imagen_6.jpg'),
-(7, 'Pipa', 1, 2.9, 'Energica y juguetona', 'Tricolor con manchas negras y na', 0, 'Gato', 'Hembra', 'imagen_7.jpg'),
-(8, 'Bruno', 5, 19.6, 'Amigable y obediente', 'Blanco con manchas marrones en e', 1, 'Perro', 'Macho', 'imagen_8.jpg');
+(1, 'Rocky', 6, 22.5, 'Activo y protector', 'Negro con pecho blanco y patas m', 1, 'Perro', 'Macho', '806a1598d1ad42038f5c1b3e264eb96c.jpg'),
+(2, 'Mora', 2, 8.4, 'Tranquila y cariñosa', 'Negra con manchas blancas\r\n', 0, 'Gato', 'Hembra', '98756db7c87e4486a3c0142739f5925d.jpg'),
+(3, 'Toby', 3, 14.5, 'Jugueton y sociable', 'Pelaje gris con ojos negros y ve', 1, 'Gato', 'Macho', 'd5a82b565ae14367ba8f656ef389bd6c.jpg'),
+(4, 'Milo', 2, 4.5, 'Curioso y travieso', 'Pelo negro con marron ', 0, 'Perro', 'Macho', 'abcde6abea62453881ab8a2d0b2f9f81.jpg'),
+(5, 'Cleo', 4, 3.8, 'Independiente y afectuosa', 'Blanca con manchas grises en el ', 0, 'Perro', 'Hembra', '5f61749c7e6e48bab3ec5a7c8793816d.jpg'),
+(6, 'Duke', 7, 15.4, 'Leal y compañero', 'Marron oscuro con hocico chocola', 1, 'Perro', 'Hembra', 'be724a56ee744c35897bbc8736b8db03.jpg'),
+(7, 'Pipa', 1, 2.9, 'Energica y juguetona', 'Tricolor con manchas negras y na', 0, 'Perro', 'Hembra', '9d7099aead454ca0b0dd029e4d200a25.jpg'),
+(8, 'Bruno', 5, 0.5, 'Amigable y obediente', 'Blanco con manchas marrones en l', 0, 'Perro', 'Hembra', '40e0b3d5052c4bb8a7553686e14c0f76.jpg'),
+(9, 'Miau', 2, 5.1, 'Muy inquieto y lleno de energia', 'Negro con manchas blancas ', 0, 'Gato', 'Hembra', 'c2974eb65f0742e7bf9c91c6bcdd75af.jpg'),
+(10, 'Fiufiu', 13, 20.2, 'Muy amable con los bebes', 'Dorado, con manchas blancas ', 1, 'Perro', 'Macho', '3ce6d4894c19432cbc8150158dd3c747.jpg');
 
 -- --------------------------------------------------------
 
@@ -139,13 +139,13 @@ CREATE TABLE `usuarios` (
 --
 
 INSERT INTO `usuarios` (`id`, `nombre`, `apellido`, `correo`, `contrasena`, `telefono`, `dni`, `fecha_nacimiento`, `ruta_img`, `tipo`) VALUES
-(1, 'German', 'Gomez', 'gergomez1@gmail.com', 'G3rM@nGomez', '11-2342-1234', 18234621, '2000-11-08', 'perfil_1.jpg', 'Admin'),
-(2, 'Maria', 'Laura', 'marianalaura@gmail.com', 'M@r1lauR0', '11-2318-0231', 83273162, '2002-10-01', 'perfil_2.jpg', 'Usuario'),
-(3, 'Lautaro', 'Britez', 'lautabri@gmail.com', 'L@uatRB1as', '11-3924-1298', 22842731, '2001-12-03', 'perfil_3.jpg', 'Usuario'),
-(4, 'Maria', 'Saenz', 'mrzaens@gmail.com', 'm@R1aS3Az', '11-5823-1650', 11394574, '2003-11-25', 'perfil_4.jpg', 'Usuario'),
-(5, 'Emiliano', 'Vargas', 'emiliano.vargas@gmail.com', 'EmiR@a6G', '11-3145-8296', 39124567, '1994-06-18', 'perfil5.jpg', 'Usuario'),
-(6, 'Abril', 'Navarro', 'abril.navarro@hotmail.com', 'ABR1kl2A@c\\', '11-6284-1937', 42876135, '2000-02-11', 'perfil6.jpg', 'Usuario'),
-(7, 'Ramiro', 'Medina', 'ramiro.medina@yahoo.com', 'AR@S82asO', '11-7953-4628', 35412879, '1988-09-27', 'perfil7.jpg', 'Usuario');
+(1, 'German', 'Gomez', 'gergomez1@gmail.com', 'G3rM@nGomez', '11-2342-1234', 18234621, '2000-11-08', '', 'Admin'),
+(2, 'Maria', 'Laura', 'marianalaura@gmail.com', 'M@r1lauR0', '11-2318-0231', 83273162, '2002-10-01', '', 'Usuario'),
+(3, 'Lautaro', 'Britez', 'lautabri@gmail.com', 'L@uatRB1as', '11-3924-1298', 22842731, '2001-12-03', '', 'Usuario'),
+(4, 'Maria', 'Saenz', 'mrzaens@gmail.com', 'm@R1aS3Az', '11-5823-1650', 11394574, '2003-11-25', '', 'Usuario'),
+(5, 'Emiliano', 'Vargas', 'emiliano.vargas@gmail.com', 'EmiR@a6G', '11-3145-8296', 39124567, '1994-06-18', '', 'Usuario'),
+(6, 'Abril', 'Navarro', 'abril.navarro@hotmail.com', 'ABR1kl2A@c\\', '11-6284-1937', 42876135, '2000-02-11', '', 'Usuario'),
+(7, 'Ramiro', 'Medina', 'ramiro.medina@yahoo.com', 'AR@S82asO', '11-7953-4628', 35412879, '1988-09-27', '', 'Usuario');
 
 --
 -- Índices para tablas volcadas
@@ -191,19 +191,19 @@ ALTER TABLE `usuarios`
 -- AUTO_INCREMENT de la tabla `donaciones`
 --
 ALTER TABLE `donaciones`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de la tabla `formularios`
 --
 ALTER TABLE `formularios`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT de la tabla `mascotas`
 --
 ALTER TABLE `mascotas`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT de la tabla `usuarios`

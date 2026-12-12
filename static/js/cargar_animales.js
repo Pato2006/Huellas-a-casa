@@ -150,10 +150,12 @@ function validarFoto() {
 
     if (foto.files.length > 0) {
         foto.classList.remove("invalido");
-        errorFoto.textContent = "";
+        errorFoto.classList.add("valido");
+        errorFoto.textContent = "Foto adjuntada existosamente.";
         esValido = true;
     } else {
         foto.classList.add("invalido");
+        errorFoto.classList.remove("valido");
         errorFoto.textContent = "Tenés que adjuntar una foto.";
     }
 

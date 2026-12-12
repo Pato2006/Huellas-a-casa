@@ -137,6 +137,9 @@ textarea {
     margin-top: 4px;
 }
 
+.formulario small.valido {
+    color: #047857;
+}
 
 .formulario label:has(input.invalido) {
     border: 2px solid #b42318;
