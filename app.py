@@ -7,7 +7,7 @@ from utilidades._mysql_db import selectDB, insertDB, updateDB, deleteDB
 from utilidades.file_utils import uploadFile
 from utilidades.request_utils import getRequest
 
-from modulos.catalogo import (listas_animales, ver_animal, ver_animal_individual, borrar_animal, cargar_animal_nuevo, filtros_mascotas, modificar_animal)
+from modulos.catalogo import (listas_animales, ver_animal_individual, borrar_animal, cargar_animal_nuevo, filtros_mascotas, modificar_animal)
 
 from modulos.ver_adopciones import (lista_adopciones, ver_formulario, cambiar_estado, lista_adopciones_usuario, ver_formulario_usuario, enviar_formulario_adopcion)
 
@@ -330,7 +330,7 @@ def filtros_admin():
 
 @app.route('/catalogo_admin/<int:id>/detalle_modificar_admin/')
 def detalle_modificar_admin(id):
-    consultas = ver_animal(id)
+    consultas = ver_animal_individual(id, 0)
     respuesta = None
     if consultas is None:
         respuesta = "No se encontro al animal.", 500
@@ -363,7 +363,7 @@ def subir_modificacion(id):
         if exito:
             return redirect(url_for("catalogo_admin"))
 
-    consultas = ver_animal(id)
+    consultas = ver_animal_individual(id,0)
 
     return render_template(
         "detalle_modificar_admin.html",

@@ -38,19 +38,6 @@ def ver_animal_individual(id, id_usuario):
     )
     return consultas
 
-def ver_animal(id):
-    sql = """SELECT * FROM mascotas 
-            WHERE mascotas.id = %s
-    """
-
-    consultas = selectDB(
-        CONFIG_DB,
-        sql,
-        (id,),
-        dictionary=True,
-    )
-    return consultas
-
 def borrar_animal(id):
     sql = "DELETE FROM mascotas WHERE id = %s"
     valores = (id,)
@@ -171,7 +158,7 @@ def modificar_animal(id, datos):
 
     # Si no se subió una foto nueva, conservamos la anterior.
     if not datos.get("foto"):
-        animal = ver_animal(id)
+        animal = ver_animal_individual(id, 0)
 
         if not animal:
             return False, "No se encontró el animal."
