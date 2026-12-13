@@ -225,7 +225,7 @@ def perfil_mod():
                     carpeta=CARPETA_IMG,
                     extensiones_permitidas=EXTENSIONES_AVATAR,
                 )
-                error = datos.get("error_foto", "")
+                error = datos.get("error_ruta_img", "")
             else:                              # se queda con la que tenía
                 datos["ruta_img"] = session.get("ruta_img")
 
