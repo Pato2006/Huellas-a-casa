@@ -25,9 +25,9 @@
                 {% if consultas.estado == "Rechazado" %}
                 <a href="{{ url_for('formulario_adopcion', id=consultas.id) }}" class="boton_adoptar">Enviar nuevamente</a>
                 {% elif consultas.estado == "En proceso" %}
-                <a href="{{ url_for('formulario_adopcion', id=consultas.id) }}" class="boton_adoptar disabled">Ya enviaste un formulario</a>
+                <a href="" class="boton_adoptar disabled">Ya enviaste un formulario</a>
                 {% elif consultas.estado == "Aceptado" %}
-                <a href="{{ url_for('formulario_adopcion', id=consultas.id) }}" class="boton_adoptar disabled">Ya adoptaste a {{ consultas.nombre }}</a>
+                <a href="" class="boton_adoptar disabled">Ya adoptaste a {{ consultas.nombre }}</a>
                 {% else %}
                 <a href="{{ url_for('formulario_adopcion',id=consultas.id) }}" class="boton_adoptar">Adoptar</a>
                 {% endif %}
