@@ -12,7 +12,8 @@
             <!-- aca se agrupan todos los datos-->
             <div class="informacion">
                 <!-- informacion del donante-->
-                <img src="{{ url_for('static', filename='img/' + (c.ruta_img or 'perfil.svg')) }}" alt="Foto de perfil del donante">
+                <img src="{{ url_for('static', filename='img/' + (c.ruta_img or 'perfil.svg')) }}"
+                    alt="Foto de perfil del donante">
 
                 <div class="datos">
                     <h1>Donacion: ${{ c.monto }}</h1>
@@ -28,12 +29,13 @@
                         Ver formulario
                     </button>
                 </a>
-                <div class="eleccion">
-                    <form method="post" action="{{ url_for('cambiar_estado_donacion', donacion_id=c.donacion_id) }}">
-                        <button type="submit" name="estado" value="Recibido" class="boton_adopcion aceptar">Recibido</button>
-                         <button type="submit" name="estado" value="No recibido" class="boton_adopcion rechazar">No recibido</button>
-                     </form>
-                 </div>
+                <form class="eleccion" method="post"
+                    action="{{ url_for('cambiar_estado_donacion', donacion_id=c.donacion_id) }}">
+                    <button type="submit" name="estado" value="Recibido"
+                        class="boton_adopcion aceptar">Recibido</button>
+                    <button type="submit" name="estado" value="No recibido" class="boton_adopcion rechazar">No
+                        recibido</button>
+                </form>
             </div>
         </div>
     </div>
