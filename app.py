@@ -44,8 +44,10 @@ def filtros():
     datos = getRequest()
     consultas = filtros_mascotas(datos)
     if consultas is None:
-        return "No se pudieron consultar los animales.", 500
-    return render_template('_catalogo.html', consultas=consultas)    
+        respuesta = "No se pudieron consultar los animales.", 500
+    else:
+        respuesta = render_template('_catalogo.html', consultas=consultas)
+    return respuesta
 
 @app.route('/catalogo/<int:id>/detalle/')
 def detalle(id):
@@ -324,9 +326,10 @@ def filtros_admin():
     datos = getRequest()
     consultas = filtros_mascotas(datos)
     if consultas is None:
-        return "No se pudieron consultar los animales.", 500
-    return render_template('_catalogo_admin.html', consultas=consultas)    
-
+        respuesta = "No se pudieron consultar los animales.", 500
+    else:
+        respuesta = render_template('_catalogo_admin.html', consultas=consultas)    
+    return respuesta
 
 @app.route('/catalogo_admin/<int:id>/detalle_modificar_admin/')
 def detalle_modificar_admin(id):
@@ -361,16 +364,17 @@ def subir_modificacion(id):
         exito, error = modificar_animal(id, datos)
 
         if exito:
-            return redirect(url_for("catalogo_admin"))
+            respuesta = redirect(url_for("catalogo_admin"))
+        else:
+            consultas = ver_animal_individual(id,0)
 
-    consultas = ver_animal_individual(id,0)
-
-    return render_template(
-        "detalle_modificar_admin.html",
-        consultas=consultas[0],
-        datos=datos,
-        error=error
-    )
+            respuesta = render_template(
+                "detalle_modificar_admin.html",
+                consultas=consultas[0],
+                datos=datos,
+                error=error
+            )
+    return respuesta
 
 @app.route('/catalogo_admin/borrar/<int:animal_id>', methods=['POST'])
 def eliminar_animal(animal_id):
