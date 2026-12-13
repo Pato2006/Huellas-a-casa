@@ -7,8 +7,9 @@
 <main>
     <div class="informacion">
         <div class="contenedor">
-
-
+            {% if error %}
+            {{ error }}
+            {% endif %}
             <form action="{{ url_for('subir_modificacion', id=consultas.id) }}" method="POST"
                 enctype="multipart/form-data" class="formulario">
                 <div class="columna">

@@ -225,7 +225,7 @@ def perfil_mod():
                     carpeta=CARPETA_IMG,
                     extensiones_permitidas=EXTENSIONES_AVATAR,
                 )
-                error = datos.get("error_ruta_img", "")
+                error = datos.get("error_foto", "")
             else:                              # se queda con la que tenía
                 datos["ruta_img"] = session.get("ruta_img")
 
@@ -374,6 +374,15 @@ def subir_modificacion(id):
                 datos=datos,
                 error=error
             )
+    else:
+        consultas = ver_animal_individual(id, 0)
+
+        respuesta = render_template(
+            "detalle_modificar_admin.html",
+            consultas=consultas[0],
+            datos=datos,
+            error=error
+        )
     return respuesta
 
 @app.route('/catalogo_admin/borrar/<int:animal_id>', methods=['POST'])
