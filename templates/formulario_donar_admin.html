@@ -5,13 +5,10 @@
 {% block title %}Huellas a casa{% endblock %}
 {% block content %}
 <main>
-    <!-- cada tarjeta es una donacion-->
     {% for c in consultas %}
     <div class="tarjetas">
         <div class="contenido">
-            <!-- aca se agrupan todos los datos-->
             <div class="informacion">
-                <!-- informacion del donante-->
                 <img src="{{ url_for('static', filename='img/' + (c.ruta_img or 'perfil.svg')) }}"
                     alt="Foto de perfil del donante">
 
@@ -21,9 +18,7 @@
                     <p>Estado: {{ c.estado }}</p>
                 </div>
             </div>
-            <!-- aca van los botones de accion-->
             <div class="botones">
-                <!-- aca van en columna-->
                 <a href="{{ url_for('formulario_donar_respondido_admin', donacion_id=c.donacion_id) }}">
                     <button class="boton_adopcion ver">
                         Ver formulario

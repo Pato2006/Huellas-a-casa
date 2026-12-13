@@ -6,14 +6,11 @@
         height: auto;
     }
 
-    /* mantengo altura */
-
     .cabecera-contenido {
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: space-between;
-        /* div de el navbar en columnas, centradas y con espacio */
     }
 
     .portada {
@@ -22,26 +19,21 @@
         box-sizing: border-box;
     }
 
-    /* hago la foto del fondo que se adapte a las dimensiones */
-
     .menu {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
         align-items: center;
-        /* el nav en fila, centrado y con espacio entre los items */
     }
 
     .lista {
         padding: 5px;
         margin-left: 25px;
-        /* cada item del nav con margen y relleno distinto */
     }
 
     .lista a {
         font-size: 20px;
         width: auto;
-        /* el texto de la lista con otra fuente */
     }
 
     .abajo {
@@ -53,7 +45,6 @@
     .boton-index {
         margin: 20px;
         width: 100px;
-        /* botones de adoptar donar con tamaño y margen distinto */
     }
 
     .boton-index a {
@@ -64,12 +55,10 @@
 
     .contenido p {
         font-size: 40px;
-        /* el texto de la portada con otra fuente */
     }
 
     .centrar {
         font-size: 40px;
-        /* solo cambio fuente al h1 ya centrado */
     }
 
     .comentarios {
@@ -81,9 +70,7 @@
         justify-content: center;
         margin-top: 50px;
         gap: 25px;
-        /* le doy separacion entre los divs de rectangulos */
         margin-bottom: 60px;
-        /* div de los consejos de como adoptar y donar en columnas, centradas y con espacio*/
     }
 
 
@@ -96,64 +83,45 @@
         align-items: center;
         justify-content: center;
         text-align: center;
-        /* le doy el 80% del ancho, todo en fila centrado */
     }
 
     .pie p {
         font-size: 16px;
         padding-top: 40px;
-        /* cambio tamaño de fuente del footer */
     }
 }
 
-/*
-@media (max-width: 600px) {
-    .portada {
-        height: auto;
-        padding: 20px;
-        background-position: center;
-    }
-    /* caso especial para menos de 600px 
-}
-*/
 /* Contacto */
-
 @media (max-width: 1000px) {
     .centrar-texto {
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        /* pongo todo en columnas y al centro */
     }
 
     .centrar-texto h1 {
         font-size: 24px;
-        /* al h1 de ese contenedor cambio fuente */
     }
 
     .centrar-texto p {
         font-size: 20px;
         width: auto;
-        /* al p de ese contenedor cambio tamao y tiene ancho segun la pantalla */
     }
 
     .centrar-texto img {
         width: 100%;
         height: auto;
         margin-top: 30px;
-        /* a la imagen de ese contenedor le doy margen y ancho */
     }
 
     .boton-contacto {
         width: 120px;
         margin: 60px;
-        /* cambio margen y tamaño del boton */
     }
 
     .boton-contacto a {
         font-size: 20px;
-        /* cambio fuente del texto del boton */
     }
 
     .nuestros-datos {
@@ -162,11 +130,8 @@
         align-items: center;
         justify-content: center;
         margin: 20px
-            /* pongo todo en columnas y centro con un margen */
     }
 
-    /* div de donde estamos y como contactarnos en columnas y centrado, cambio tamaño de 
-    fuente tambien */
     .lateral {
         margin-left: 40px;
         width: 100%;
@@ -183,7 +148,6 @@
         font-size: 20px;
     }
 
-    /* sobre nuestras redes sociales, cambio tamaño de fuente y de imagenes */
     .redes h2 {
         font-size: 24px;
     }
@@ -197,7 +161,6 @@
 /* Formulario */
 @media (max-width: 1000px) {
 
-    /* formulario adoptar */
     .contenedor {
         padding: 0;
     }
@@ -217,7 +180,6 @@
         flex-direction: column;
     }
 
-    /* pongo todo en columas */
     .boton-form {
         width: 150px;
         font-size: 16px;
@@ -233,10 +195,6 @@
         width: 90%;
         box-sizing: border-box;
     }
-
-
-    /* hago que la imagen del formulario se adapte a las dimensiones */
-
 }
 
 /* Formulario donación */
@@ -251,15 +209,11 @@
         flex-direction: column;
     }
 
-    /* cada tarjeta en columas */
-
     .contenido {
         display: flex;
         flex-direction: column;
         align-items: center;
     }
-
-    /* todo en columnas (uno abajo del otro) y al inicio*/
 
     .informacion {
         display: flex;
@@ -269,12 +223,9 @@
         width: auto;
     }
 
-    /* los datos tambien en columna y centrados */
-
     .informacion img {
         margin-right: 0px;
         margin-bottom: 25px;
-        /* saco margen de la imagen y le doy uno de abajo para separar de los datos */
     }
 
     .datos_animal {
@@ -282,28 +233,20 @@
         font-size: 20px;
     }
 
-    /* cambio fuente a los datos */
-
     .botones {
         align-items: center;
         margin-right: 0px;
         margin-left: 40px
     }
 
-    /* los botones en columna y con otro margen */
-
     .eleccion {
         flex-direction: row;
     }
-
-    /* los botones de aceptar y rechazar en fila */
 
     .boton_adopcion {
         width: 200px;
         margin-top: 10px;
     }
-
-    /* le cambio tamaño y margen a los botones */
 
     .rechazar,
     .aceptar {
@@ -319,12 +262,12 @@
         flex-direction: column;
     }
 
-    /* barra finita con solo el boton */
     .lateral_iz {
         width: 100%;
         padding: 10px 20px;
         box-sizing: border-box;
     }
+
     .conector_btn {
         width: 100%;
         display: flex;
@@ -332,7 +275,6 @@
         justify-content: center;
         background-color: #f5eae2;
     }
-
 
     .btn-filtros {
         display: inline-block;
@@ -359,7 +301,6 @@
         width: auto;
     }
 
-    /* panel lateral flotante (eje Z) */
     .filtros {
         position: fixed;
         top: 0;
@@ -369,7 +310,6 @@
         background-color: #f5eae2;
         z-index: 1;
         transform: translateX(-100%);
-        /* escondido a la izquierda */
         transition: transform 1s ease;
         box-shadow: 4px 0 16px rgba(0, 0, 0, 0.25);
         padding-top: 0;
@@ -395,7 +335,6 @@
         width: auto;
     }
 
-    /* catalogo */
     .lateral_dr {
         width: 100%;
         justify-content: center;
@@ -423,15 +362,12 @@
         margin-top: 30px;
         margin-bottom: 30px;
     }
-}
 
-/* Login y registro*/
-
-@media (max-width: 1000px) {
     .perfil-caja {
         width: 90%;
         padding: 15px;
     }
+
 }
 
 /* Detalle Modificar Admin */
@@ -508,7 +444,6 @@
         margin: 30px auto;
     }
 
-    /* Requisitos */
     .requisitos {
         width: 90%;
         margin: 20px auto;
@@ -532,10 +467,6 @@
 }
 
 /* Perfil */
-
-/* ===== RESPONSIVE DEL PERFIL ===== */
-
-/* Tablets */
 @media (max-width: 900px) {
     .main-perfil {
         padding: 60px 30px;

@@ -12,7 +12,6 @@
 </head>
 
 <body>
-    <!-- cabecera con navbar-->
     <header class="cabecera">
         <div class="cabecera-contenido">
             <a href="{{ url_for('index')}}"><img src="{{ url_for('static', filename='img/logo.svg') }}"
@@ -29,10 +28,8 @@
             </nav>
         </div>
     </header>
-    <!-- main -->
     {% block content %}
     <main>
-        <!-- foto del index con botones -->
         <div class="portada">
             <div class="contenido">
                 <p><strong>CADA HUELLA CUENTA, CADA VIDA IMPORTA</strong></p>
@@ -44,7 +41,6 @@
             </div>
         </div>
 
-        <!-- primer consejo de como adoptar -->
         <h1 class="color_adoptar">Como adoptar</h1>
         <div class="comentarios">
             <div class="rectangulo adoptar">
@@ -60,7 +56,6 @@
             </div>
         </div>
 
-        <!-- segundo consejo de como donar -->
         <h1 class="color_donar">Como donar</h1>
         <div class="comentarios">
             <div class="rectangulo donar">
@@ -75,7 +70,6 @@
         </div>
     </main>
     {% endblock %}
-    <!-- footer con datos -->
     <footer class="pie">
         <p>© 2026 Huellas a Casa | Refugio animal 🐾</p>
         <p>Cada huella merece encontrar un hogar.</p>

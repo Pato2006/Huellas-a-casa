@@ -1,5 +1,5 @@
-const PATRON_EDAD = /^\d{1,2}$/;           // 0 a 99, solo dígitos
-const PATRON_PESO = /^\d+(\.\d+)?$/;       // Ej: 8 o 8.5
+const PATRON_EDAD = /^\d{1,2}$/;           
+const PATRON_PESO = /^\d+(\.\d+)?$/;       
 
 const formulario = document.querySelector(".formulario");
 
@@ -21,10 +21,6 @@ const errorCastrado = document.querySelector("#error-castrado");
 const mensajeFormulario = document.querySelector("#mensaje-formulario");
 
 
-// =========================
-// VALIDAR NOMBRE
-// =========================
-
 function validarNombre() {
     const nombreLimpio = nombre.value.trim();
     let esValido = false;
@@ -41,10 +37,6 @@ function validarNombre() {
     return esValido;
 }
 
-
-// =========================
-// VALIDAR EDAD
-// =========================
 
 function validarEdad() {
     const edadLimpia = edad.value.trim();
@@ -63,10 +55,6 @@ function validarEdad() {
 }
 
 
-// =========================
-// VALIDAR PESO
-// =========================
-
 function validarPeso() {
     const pesoLimpio = peso.value.trim();
     let esValido = false;
@@ -83,10 +71,6 @@ function validarPeso() {
     return esValido;
 }
 
-
-// =========================
-// VALIDAR PERSONALIDAD
-// =========================
 
 function validarPersonalidad() {
     const personalidadLimpio = personalidad.value.trim();
@@ -105,10 +89,6 @@ function validarPersonalidad() {
 }
 
 
-// =========================
-// VALIDAR DESCRIPCIÓN
-// =========================
-
 function validarDescripcion() {
     const descripcionLimpio = descripcion.value.trim();
     let esValido = false;
@@ -125,10 +105,6 @@ function validarDescripcion() {
     return esValido;
 }
 
-
-// =========================
-// VALIDAR TIPO
-// =========================
 
 function validarTipo() {
     const tipoSeleccionado = document.querySelector(
@@ -147,10 +123,6 @@ function validarTipo() {
     return esValido;
 }
 
-
-// =========================
-// VALIDAR ESTADO
-// =========================
 
 function validarEstado() {
     const estadoSeleccionado = document.querySelector(
@@ -198,9 +170,6 @@ function validarFoto() {
     return esValido;
 }
 
-// =========================
-// VALIDAR FORMULARIO
-// =========================
 
 function validarFormulario(evento) {
 
@@ -236,9 +205,6 @@ function validarFormulario(evento) {
 }
 
 
-// =========================
-// INICIAR VALIDACIONES
-// =========================
 
 function iniciarValidacion() {
 

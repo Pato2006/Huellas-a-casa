@@ -1,5 +1,5 @@
-const PATRON_EDAD = /^\d{1,2}$/;           // 0 a 99, solo dígitos
-const PATRON_PESO = /^\d+(\.\d+)?$/;       // números enteros o con decimales, ej: 8 o 8.5
+const PATRON_EDAD = /^\d{1,2}$/;          
+const PATRON_PESO = /^\d+(\.\d+)?$/;       
 
 const nombre = document.querySelector("#nombre");
 const errorNombre = document.querySelector("#error-nombre");
@@ -35,7 +35,6 @@ function validarNombre() {
     return esValido;
 }
 
-// La edad es texto, pero tiene que "parecer" un número (con el patrón dado).
 function validarEdad() {
     const edadLimpia = edad.value.trim();
     const edadValida = PATRON_EDAD.test(edadLimpia);
@@ -129,7 +128,6 @@ function validarTipo() {
 }
 
 
-// Valida que se haya elegido una opción del grupo (si/no).
 function validarCastrado() {
     const castradoSeleccionado = document.querySelector('input[name="castrado"]:checked');
     let esValido = false;
@@ -144,7 +142,6 @@ function validarCastrado() {
     return esValido;
 }
 
-// La foto es obligatoria: tiene que haber al menos un archivo adjunto.
 function validarFoto() {
     let esValido = false;
 

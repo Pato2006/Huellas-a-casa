@@ -3,14 +3,10 @@
     width: 100%;
 }
 
-/* div principal */
-
 .lateral_iz {
     width: 13%;
     background-color: rgb(245, 234, 226);
 }
-
-/* donde estan los filtros, es aside */
 
 .filtros {
     display: flex;
@@ -18,8 +14,6 @@
     padding-left: 20px;
     padding-top: 20px;
 }
-
-/* div que contiene los botones de cada filtro */
 
 .filtros h3 {
     font-size: 26px;
@@ -31,18 +25,12 @@
     align-items: flex-start;
 }
 
-/* configuracion de cada fila */
-
-
 .lista-catalogo {
     margin-left: 30px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
 }
-
-/* las opciones de cada filtro */
-
 
 .catalogo-boton {
     background-color: #fffaf6;
@@ -71,13 +59,9 @@
     margin-right: 10px;
 }
 
-/* el input para buscar por nombre */
-
 #buscar-nombre {
     margin-top: 5px;
 }
-
-/* 2da clase para el div especial de buscar por nombre */
 
 .lateral_dr {
     width: 87%;
@@ -89,8 +73,6 @@
     box-sizing: border-box;
 }
 
-/* aside de la derecha  */
-
 .animal {
     display: flex;
     flex-direction: column;
@@ -99,8 +81,6 @@
     padding: 20px;
     width: 300px;
 }
-
-/* el div de cada animal */
 
 .animal h2 {
     color: #5e4e3e;

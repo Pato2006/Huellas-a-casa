@@ -39,7 +39,6 @@ function validarContraseña(){
     return esValido;
 }
 
-// 4. submit activa la validación; solo se cancela si hay errores o no hay servidor.
 function validarFormulario(evento) {
 	const contraseñaValida = validarContraseña();
 	const correoValido = validarCorreo();
@@ -49,16 +48,13 @@ function validarFormulario(evento) {
 		mensajeFormulario.textContent = "Datos válidos. Sesión iniciada";
         
 	} else {
-		// Si hay errores, siempre se cancela el envío para poder corregirlos.
 		mensajeFormulario.classList.remove("valido");
 		mensajeFormulario.textContent = "Revisar los campos marcados antes de continuar.";
-		evento.preventDefault(); // Evita que el formulario se envíe si hay errores.
+		evento.preventDefault();
 	}
 }
 
-// input vuelve a validar el campo mientras se escribe.
 function iniciarValidacion() {
-	//nombre.addEventListener("input", validarNombre);
 	correo.addEventListener("input", validarCorreo);
 	contraseña.addEventListener("input", validarContraseña);
 	document.querySelector("#login").addEventListener("submit", validarFormulario);

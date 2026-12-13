@@ -7,10 +7,8 @@
 {% block content %}
 <main>
     <div class="contenedor">
-        <!-- comienzo del formulario-->
         <form action="{{ url_for('formulario_adopcion', id=id) }}" method="POST" id="adoptar" class="formulario">
             <h1>Formulario de adopcion</h1>
-            <!-- comienzan las preguntas-->
             <div class="columna">
                 <label for="familia" class="texto">¿Con quien vivis?</label><br>
                 <input type="text" id="familia" name="familia">

@@ -7,10 +7,8 @@
 <main>
     <div class="contenedor">
         <h1>Cargar Animal</h1>
-        <!-- comienzo del formulario-->
         <form action="{{ url_for('subir_animales') }}" method="POST" id="cargar" class="formulario"
             enctype="multipart/form-data">
-            <!-- comienzan las preguntas-->
             <div class="columna">
                 <label for="nombre" class="texto">Nombre</label><br>
                 <input type="text" id="nombre" name="nombre" value="{{ datos.get('nombre', '') }}">
@@ -80,9 +78,6 @@
                 </label><br>
                 <small id="error-foto"></small>
             </div>
-
-            <!-- terminan las preguntas-->
-            <!-- botones de accion-->
             <div class="botonera">
                 <button type="submit" class="boton-form">Cargar Animal</button>
                 <button type="reset" class="boton-form">Limpiar formulario</button>

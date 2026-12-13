@@ -305,7 +305,6 @@ def formulario_donar_respondido_usuario(donacion_id):
             respuesta = render_template('formulario_donar_respondido_usuario.html', consultas=consultas[0])
     return respuesta
 
-#ADMINISTRADOR
 
 @app.route('/index_admin')
 def index_admin():

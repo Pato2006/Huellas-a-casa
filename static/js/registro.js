@@ -19,7 +19,6 @@ const errorTelefono = document.querySelector("#error-telefono");
 const errorContraseña= document.querySelector("#error-contraseña");
 const mensajeFormulario = document.querySelector("#mensaje-formulario");
 
-// 1. Valida que el nombre tenga al menos tres caracteres.
 function validarNombre() {
     const nombreLimpio = nombre.value.trim();
     let esValido = false;
@@ -67,7 +66,6 @@ function validarTelefono() {
     return esValido;
 }
 
-// 2. El patrón de DNI comprueba entre siete y ocho dígitos.
 function validarDni() {
 
 	const dniLimpio = dni.value.trim();
@@ -114,9 +112,8 @@ function validarContraseña(){
 	}
     return esValido;
 }
-// Valida que la persona tenga al menos 18 años cumplidos.
 function validarFecha() {
-	const valor = fechaNacimiento.value; // formato "AAAA-MM-DD"
+	const valor = fechaNacimiento.value; 
 	let edadValida = false;
 	let esValido = false;
 
@@ -132,7 +129,6 @@ function validarFecha() {
 			edad--;
 		}
 
-		// anio > 1900 evita fechas absurdas mientras se escribe el año
 		edadValida = anio > 1900 && edad >= 18;
 	}
 
@@ -148,7 +144,6 @@ function validarFecha() {
 	return esValido;
 }
 
-// 4. submit activa la validación; solo se cancela si hay errores o no hay servidor.
 function validarFormulario(evento) {
 	const contraseñaValida = validarContraseña();
 	const correoValido = validarCorreo();
@@ -164,14 +159,12 @@ function validarFormulario(evento) {
 		mensajeFormulario.textContent = "Datos válidos. Cuenta creada.";
 
 	} else {
-		// Si hay errores, siempre se cancela el envío para poder corregirlos.
 		mensajeFormulario.classList.remove("valido");
 		mensajeFormulario.textContent = "Revisar los campos marcados antes de continuar.";
-		evento.preventDefault(); // Evita que el formulario se envíe si hay errores.
+		evento.preventDefault();
 	}
 }
 
-// input vuelve a validar el campo mientras se escribe.
 function iniciarValidacion() {
 	document.querySelector("#registro").addEventListener("submit", validarFormulario);
 

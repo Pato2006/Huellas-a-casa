@@ -10,7 +10,6 @@
         <img src="{{ url_for('static', filename='img/donacion_foto.jpg') }}" alt="" id="fotodonacion">
     </div>
     <h1>Formulario de donacion</h1>
-    <!-- comienzo del formulario-->
     <form action="{{ url_for('formulario_donar') }}" method="post" enctype="multipart/form-data" id="donar" class="formulario">
         <div class="columna">
             <label for="mensaje" class="texto">¿Queres mandar un mensaje?</label><br>
@@ -29,7 +28,6 @@
             <small id="error-comprobante"></small>
 
         </div>
-        <!-- botones de accion-->
         <div class="botonera">
             <button type="submit" class="boton-form">Enviar</button>
             <button type="reset" class="boton-form">Limpiar formulario</button>
@@ -40,7 +38,6 @@
     <h2>Deposito o Transferencia bancaria</h2>
     <p>Alias: Refugio.Huellasacasa
         Cbu: 0170999940000025926071</p>
-    <!-- aclaracion-->
 </div>
 {% endblock %}
 
