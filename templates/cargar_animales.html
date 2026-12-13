@@ -8,62 +8,66 @@
     <div class="contenedor">
         <h1>Cargar Animal</h1>
         <!-- comienzo del formulario-->
-        <form action="{{ url_for('subir_animales') }}" method="POST" id="cargar" class="formulario" enctype="multipart/form-data">
+        <form action="{{ url_for('subir_animales') }}" method="POST" id="cargar" class="formulario"
+            enctype="multipart/form-data">
             <!-- comienzan las preguntas-->
             <div class="columna">
                 <label for="nombre" class="texto">Nombre</label><br>
-                <input type="text" id="nombre" name="nombre">
+                <input type="text" id="nombre" name="nombre" value="{{ datos.get('nombre', '') }}">
                 <small id="error-nombre"></small>
             </div>
 
             <div class="columna">
                 <label for="edad" class="texto">Edad</label><br>
-                <input type="text" id="edad" name="edad">
-                <small id="error-edad"></small>
+                <input type="text" id="edad" name="edad" value="{{ datos.get('edad', '') }}"> <small
+                    id="error-edad"></small>
             </div>
 
             <div class="columna">
                 <label for="peso" class="texto">Peso</label><br>
-                <input type="text" id="peso" name="peso">
+                <input type="text" id="peso" name="peso" value="{{ datos.get('peso', '') }}">
                 <small id="error-peso"></small>
             </div>
 
             <div class="columna">
                 <label for="personalidad" class="texto">Personalidad</label><br>
-                <input type="text" id="personalidad" name="personalidad">
+                <input type="text" id="personalidad" name="personalidad" value="{{ datos.get('personalidad', '') }}">
                 <small id="error-personalidad"></small>
             </div>
             <div class="columna">
                 <label for="descripcion" class="texto">Descripcion</label><br>
-                <textarea name="descripcion" id="descripcion"></textarea>
+                <textarea name="descripcion" id="descripcion">{{ datos.get('descripcion', '') }}</textarea>
                 <small id="error-descripcion"></small>
             </div>
             <div class="columna">
                 <span class="texto">Género</span><br>
 
-                <input type="radio" name="genero" value="macho">
+                <input type="radio" name="genero" value="macho" {% if datos.get('genero')=='macho' %}checked{% endif %}>
                 <label class="texto">Macho</label>
 
-                <input type="radio" name="genero" value="hembra">
-                <label class="texto">Hembra</label>
-                <small id="error-genero"></small>
+                <input type="radio" name="genero" value="hembra" {% if datos.get('genero')=='hembra' %}checked{% endif
+                    %}>
+                <label class="texto">Hembra</label> <small id="error-genero"></small>
             </div>
             <div class="columna">
                 <span class="texto">Tipo</span><br>
 
-                <input type="radio" name="tipo" value="perro">
-                <label for="perro" class="texto">Perro</label>
+                <input type="radio" name="tipo" value="perro" {% if datos.get('tipo')=='perro' %}checked{% endif %}>
+                <label class="texto">Perro</label>
 
-                <input type="radio" name="tipo" value="gato">
-                <label for="gato" class="texto">Gato</label>
+                <input type="radio" name="tipo" value="gato" {% if datos.get('tipo')=='gato' %}checked{% endif %}>
+                <label class="texto">Gato</label>
                 <small id="error-tipo"></small>
             </div>
 
             <div class="columna">
                 <span class="texto">¿Estan castrados?</span><br>
-                <input type="radio" id="castrado-si" name="castrado" value="si">
+                <input type="radio" id="castrado-si" name="castrado" value="si" {% if datos.get('castrado')=='si'
+                    %}checked{% endif %}>
                 <label for="castrado-si" class="texto">Si</label>
-                <input type="radio" id="castrado-no" name="castrado" value="no">
+
+                <input type="radio" id="castrado-no" name="castrado" value="no" {% if datos.get('castrado')=='no'
+                    %}checked{% endif %}>
                 <label for="castrado-no" class="texto">No</label>
                 <small id="error-castrado"></small>
             </div>

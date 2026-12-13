@@ -398,7 +398,7 @@ def eliminar_animal(animal_id):
 
 @app.route('/cargar_animales')
 def cargar_animales():
-    return render_template('cargar_animales.html')
+    return render_template('cargar_animales.html',datos={})
 
 @app.route('/cargar_animales/nuevo', methods=['GET', 'POST'])
 def subir_animales():
